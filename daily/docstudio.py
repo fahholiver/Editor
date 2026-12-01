@@ -8,6 +8,8 @@
                                                                                          tiny astronaut YOU, drawn planets
     engfail   engineering-failures-video        engineering_failure                      navy grid, evidence boxes, handwritten
                                                                                          notes + arrows, archive footage
+    pdfilm    (daily/pdfilm.py, no skill)       redemption_drama                         real public-domain film shots, no drawing:
+                                                                                         one archive.org film, one-word captions
 
 The skills were made for long YouTube films with the user's own MP3. In the daily run:
   * voice = ElevenLabs (account voice, word times straight from the TTS - no Whisper), made by studio.py setup;
@@ -30,7 +32,7 @@ SKILLS = os.path.join(os.path.dirname(HERE), '.claude', 'skills')
 SKILL = {'finance': os.path.join(SKILLS, 'finance-documentary-studio'),
          'orbit': os.path.join(SKILLS, 'orbit-space-videos'),
          'engfail': os.path.join(SKILLS, 'engineering-failures-video')}
-DOC_ENGINES = tuple(SKILL)
+DOC_ENGINES = tuple(SKILL) + ('pdfilm',)
 NODE_PATH = '/opt/node22/lib/node_modules'   # the machine's Playwright (no browser download)
 
 FINANCE_STARTER = '''"""Daily vertical finance documentary short (1080x1920). Engine: .claude/skills/finance-documentary-studio
@@ -102,6 +104,19 @@ ENGFAIL_NOTE = '''# Daily vertical engineering-failure short. Engine: .claude/sk
 '''
 
 
+PDFILM_EDIT = {"film": "<archive.org identifier, after: python3 %(pd)s get <id>>",
+               "lang": "%(lang)s",
+               "band": "<TITLE BAND, <= 28 CHARACTERS>",
+               "hot": [],
+               "shots": [[0.0, 0.0]]}
+PDFILM_SCORE = {"key": "D", "bpm": 72,
+                "music": [{"at": 0.0, "to": 10.0, "mood": "tense", "level": 0.8},
+                          {"at": 10.0, "to": 20.0, "mood": "sad", "level": 0.7},
+                          {"at": 20.0, "to": 30.0, "mood": "silence"},
+                          {"at": 30.0, "to": 40.0, "mood": "hopeful", "build": True}],
+                "sfx": []}
+
+
 def _run(cmd, cwd, env=None):
     print('$', ' '.join(cmd), flush=True)
     subprocess.check_call(cmd, cwd=cwd, env=env)
@@ -131,6 +146,16 @@ def setup(d, engine, c, wav, words, story):
             FINANCE_STARTER % {'skill': SKILL['finance'], 'engine': os.path.join(SKILL['finance'], 'engine')})
         os.makedirs(os.path.join(d, 'music'), exist_ok=True)
         nxt = 'write episode.py (finance Shorts layout, see %s/references/fin.md + examples/blockbuster/short/)' % SKILL['finance']
+    elif engine == 'pdfilm':   # voice48.wav + work/words.json come from studio.py; score tools for work/score.json
+        tools = os.path.join(HERE, 'studio', 'tools')
+        for f in ('dsp.py', 'instruments.py', 'score.py', 'mix.py'):
+            shutil.copy2(os.path.join(tools, f), os.path.join(d, 'audio', f))
+        pd = os.path.join(HERE, 'pdfilm.py')
+        e = dict(PDFILM_EDIT, film=PDFILM_EDIT['film'] % {'pd': pd}, lang=(c.get('language') or 'fr')[:2])
+        json.dump(e, open(os.path.join(d, 'edit.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        json.dump(PDFILM_SCORE, open(os.path.join(d, 'work', 'score.json'), 'w'), indent=1)
+        nxt = ('pick + fetch a public-domain film (python3 %s search/get), look at its shot sheets, then write edit.json '
+               '(shots on the voice times of work/words.json) and work/score.json; python3 %s check %s' % (pd, pd, d))
     elif engine == 'orbit':
         subprocess.check_call(ff + ['-ar', '48000', '-ac', '1', os.path.join(d, 'vo.wav')])
         json.dump([{'w': w, 's': round(s, 3), 'e': round(e, 3)} for w, s, e in words],
@@ -161,7 +186,11 @@ def _orbit_scene(d):
 def stills(d, engine, secs, out):
     """frames at secs -> out/ (jpg); the caller tiles them into work/sheet.jpg"""
     e = _env()
-    if engine == 'finance':
+    if engine == 'pdfilm':
+        import pdfilm
+        pdfilm.check(d, strict=False)
+        pdfilm.stills(d, secs, out)
+    elif engine == 'finance':
         _run([sys.executable, 'episode.py', 'stills'] + [str(s) for s in secs], d, e)
         got = sorted(glob.glob(os.path.join(d, 'build', 'stills', '*.*')) + glob.glob(os.path.join(d, 'stills', '*.*')),
                      key=os.path.getmtime)[-len(secs):]
@@ -191,6 +220,9 @@ def finish(d, engine, title, workers=2):
     """renders with the skill's engine -> work/doc_final.mp4 (1080x1920, voice + the skill's score, -14 LUFS)"""
     e = _env()
     out = os.path.join(d, 'work', 'doc_final.mp4')
+    if engine == 'pdfilm':
+        import pdfilm
+        return pdfilm.render(d)
     if engine == 'finance':
         _run([sys.executable, 'episode.py', 'all', str(max(1, workers))], d, e)
         src = sorted(glob.glob(os.path.join(d, '*_final.mp4')), key=os.path.getmtime)[-1]

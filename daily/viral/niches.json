@@ -199,5 +199,27 @@
   "fr-FR": [
    "histoire d'horreur"
   ]
+ },
+ "redemption_drama": {
+  "en": [
+   "humiliated then the truth",
+   "second chance story",
+   "karma story",
+   "movie recap drama",
+   "rich man humiliated poor"
+  ],
+  "de-DE": [
+   "gedemütigt wahrheit",
+   "zweite chance geschichte",
+   "karma geschichte",
+   "film zusammenfassung drama"
+  ],
+  "fr-FR": [
+   "humilié puis la vérité",
+   "seconde chance",
+   "histoire de karma",
+   "résumé de film drame",
+   "il l'a humilié"
+  ]
  }
 }

@@ -18,6 +18,7 @@ An account picks one with `"engine"` in `daily/accounts.json`. You can date it w
 | `finance` | Finance Documentary Studio (`.claude/skills/finance-documentary-studio`): dark market terminal, real Commons photos with credits, self-drawing charts (red at the crash), word captions | skia-python (CPU) | ≈ 10 min | burned in, 3 words, spoken word green |
 | `orbit` | Orbit (`.claude/skills/orbit-space-videos`): drawn planets, tiny astronaut TOI/YOU, chapter cards, counters, stamps | Playwright + Chromium canvas | ≈ 10 min | keyword captions only |
 | `engfail` | Engineering Failures Studio (`.claude/skills/engineering-failures-video`): navy grid, evidence boxes, handwritten notes + arrows, archive footage; 16:9 film in a 9:16 frame | HyperFrames + GSAP | not timed yet | burned in by the skill |
+| `pdfilm` | real public-domain film footage, no drawing (`daily/pdfilm.py`, format `redemption_drama`): one archive.org film, 4:3 picture over a blurred copy, one-word captions, title band, credit line | ffmpeg | ≈ 2 min for 45 s | one word at a time (Bebas Neue) |
 
 The three documentary engines are glued in by `daily/docstudio.py` (formats `finance_doc`, `space_killer`,
 `engineering_failure` force them; see those format files).

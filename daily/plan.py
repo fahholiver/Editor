@@ -30,6 +30,8 @@ FORMAT_LOOK = {
     'finance_doc': {'engine': 'finance', 'aspect': '9:16', 'music_bed': False, 'visual_style': None},
     'space_killer': {'engine': 'orbit', 'aspect': '9:16', 'music_bed': False, 'visual_style': None},
     'engineering_failure': {'engine': 'engfail', 'aspect': '9:16', 'music_bed': False, 'visual_style': None},
+    # real public-domain film footage, no drawing (daily/pdfilm.py, owner 2026-12-01)
+    'redemption_drama': {'engine': 'pdfilm', 'aspect': '9:16', 'music_bed': False, 'visual_style': None},
 }
 
 
@@ -39,6 +41,8 @@ DOC_VOICE = {'de-DE': 'nPczCjzI2devNBz1zQrb',   # Brian - deep, resonant (premad
              'en-GB': 'onwK4e9ZLuTAKqWW03F9'}   # Daniel - steady British broadcaster (premade)
 DOC_SECONDS = [60, 90]
 DOC_WORDS = {'de-DE': [125, 175], 'fr-FR': [140, 195], 'en-GB': [150, 210]}   # documentary pace ~150 wpm
+DRAMA_SECONDS = [40, 75]                      # redemption_drama: one arc, then the comment question
+DRAMA_WORDS = {'de-DE': [85, 155], 'fr-FR': [95, 175], 'en-GB': [100, 180]}
 
 
 def format_look(c):
@@ -47,6 +51,9 @@ def format_look(c):
         c['elevenlabs_voice'] = DOC_VOICE.get(c.get('language'), c.get('elevenlabs_voice'))
         c['seconds'] = DOC_SECONDS
         c['words'] = DOC_WORDS.get(c.get('language'), c.get('words'))
+    if c.get('engine') == 'pdfilm':
+        c['seconds'] = DRAMA_SECONDS
+        c['words'] = DRAMA_WORDS.get(c.get('language'), c.get('words'))
     if c.get('visual_style') is None:
         c.pop('visual_style', None)
     return c

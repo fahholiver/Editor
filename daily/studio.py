@@ -267,7 +267,8 @@ def setup(a):
             print('  %.2f-%.2f  after "%s"' % (x[2], y[1], x[0]))
     guide = os.path.join(STUDIO, 'skills', engine + '.md')
     if doc:
-        print('\nnext: %s; then studio.py stills / finish (the skill makes its own score: no work/score.json)' % doc_next)
+        print('\nnext: %s; then studio.py stills / finish%s' % (doc_next, ' (edit work/score.json for the music)' if engine == 'pdfilm'
+              else ' (the skill makes its own score: no work/score.json)'))
     elif engine == 'cartoon':
         print('\nnext: read %s steps 4.2-4.6; write work/PLAN.md, web/story.js (TOTAL = %d), the world in web/main.js, '
               'the cast in web/roman.js (then cat web/toonbase.js web/roman.js > web/toon.js), work/score.json%s; '

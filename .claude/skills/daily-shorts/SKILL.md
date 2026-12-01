@@ -125,6 +125,10 @@ narrator (ElevenLabs premade voice per language) and 60–90 s. Same `studio.py 
 (`episode.py` / `build_scene.py` / `shots.py`). Facts must be real and checked with a web search (sources.md).
 Each skill makes its own score under the voice (no score.json). The skills' "ask the user" steps (topic, length,
 voice, preview approval) do NOT apply in the daily run: decide yourself. Finance renders ≈ 10 min, Orbit ≈ 10 min.
+**pdfilm** = format `redemption_drama` (2026-12-01, no account yet): real public-domain film footage, no drawing
+(`daily/pdfilm.py`). Read `daily/formats/redemption_drama.md`: pick + `pdfilm.py get` the film FIRST, cast its faces,
+then write the story; after `studio.py setup` write `<slug>/edit.json` + `work/score.json`, `pdfilm.py check <slug>`,
+then `studio.py stills / finish` as usual (render ≈ 2 min).
 `cartoon` (user890997140) = `.claude/skills/cartoon-audio-short` (steps 4.2–4.6), no captions, series overlays
 from `work/overlay.json`. vintage and cartoon render for 45–90 min: set them up first and run `finish` in the
 background while making the other accounts.
