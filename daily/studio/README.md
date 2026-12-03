@@ -13,6 +13,7 @@ An account picks one with `"engine"` in `daily/accounts.json`. You can date it w
 |---|---|---|---|---|
 | `vintage` | 2D Vintage: flat bean-head cartoon characters with plum ink outlines in a hand-painted 3D world (three.js), gliding cameras, light presets day/golden/dusk/night/dawn | Playwright + Chromium (SwiftShader) | **≈ 90 min** with 2 workers, so start it first and in the background | burned in, word-highlight (Archivo Black, spoken word yellow) |
 | `vox` | Vox Style: paper collage, cut-outs with white border and tape, film grain, self-drawing red arrows and circles, yellow highlighter, slamming Oswald headlines | Remotion | ≈ 10 min | none: the headlines carry the words |
+| `blocky` | 3D block figures (cube heads with painted faces, box limbs) in a low-poly toy town: white cube city, park plaza, a floor-by-floor tower, cone mountains, flat-shaded clouds; a shaggy black giant with glowing eyes and a mouth full of light; light presets day/dusk/night/warm with soft shadows | Playwright + Chromium, ≈ 0.7 s/frame | **≈ 5 min** for 36 s with 3 workers | burned in, ONE word at a time, white caps with heavy black outline, ~70 % down |
 | `cartoon` | bean-head cards in an inked, painted three.js world with depth of field (newer than vintage: ink pass, DOF, Roman/medieval-style cast `roman.js`) | Playwright + Chromium (SwiftShader), ≈ 3.2 s/frame | **≈ 45–60 min** for 75 s with 3 workers (`finish --workers 3`): start it first, in the background | none (skill rule); `interactive_series` overlays (Partie N, red circle, choice card) from `work/overlay.json` |
 
 | `finance` | Finance Documentary Studio (`.claude/skills/finance-documentary-studio`): dark market terminal, real Commons photos with credits, self-drawing charts (red at the crash), word captions | skia-python (CPU) | ≈ 10 min | burned in, 3 words, spoken word green |
@@ -68,6 +69,28 @@ Sets and signs fit the story's country (French streets, flats, school buses, caf
 language. `interactive_series`: fill `work/overlay.json` (`part`, red `circles` on the suspicious object with
 screen x/y/r and t0/t1, `choice` card for the last 6–8 s); `finish` draws it on the frames.
 Horror look = the vintage rules below ("cosy turns wrong"), plus DOF to hide/reveal the threat.
+
+### blocky: what to write
+Style from the owner's 3D references of 2026-12-03 (`_state/inspiration.md`). Engine = `web/blocks.js` (library,
+leave it) + `web/main.js` (renderer, sky, light presets, leave it); the video = `web/story.js` only. `setup` copies
+the worked example ("The Building That Got Shorter", 36 s, 14 shots): read it first, then rewrite it.
+- `build(L)`: make the cast and sets once: `makeFigure({skin, shirt, sleeve, pants, shoes, hair, hairStyle:
+  cap|spiky|long|white, extra})`, `makeGiant(scale)`, `makeTower({floors})`, `makeTown({size, clear})`,
+  `makeMountains()`, `makeCloud()`, props `makeSandwich/makePlate/makePodium/makeFlashlight` (in a hand:
+  `fig.userData.arms[1].hand.add(x)`), fx `makeDebris/makeLeaves`. New props = a `new L.Batch()` of boxes.
+- `frame(f, L, W)`: hide everything, then pose the cast of the current shot: `poseFigure(fig, {pos, ry, armL:[fwd,
+  side], armR, legL, legR, head:[yaw, pitch, roll], lean, expr: neutral|smile|worried|scared|awe|determined|angry|sad,
+  blink})` (+ `idle(f, seed)`, `walk(f)`, `blinkAt`), `poseGiant(g, {pos, lean, head, jaw 0..1, eyes 1..0.15
+  (squint), armL, armR, glow})`, `setTower(t, floors, bitten)` (fractional floors grow with a bounce). Return
+  `{ cam: camFromKeys(keys, f), light: 'day'|'dusk'|'night'|'warm'|[a, b, t], shadowAt }`; `shake(cam, f, at)` on impacts.
+- Rules (from the references): frame 0 = the threat already in action with something small for scale; a cut every
+  2–2.5 s, first cut ≤ 5 s; alternate wide (giant over the toy town) ↔ extreme close (eyes, mouth, a face);
+  camera mostly still, the action is in the characters; reveal a monster by silhouette (shadow → half → close);
+  light tells time (night blue, memory/home warm); reaction close-up on every turn; a time card ("EARLIER THAT
+  DAY") only for time jumps. Our own characters only: never Roblox avatars, logos or any game's map.
+- Traps: the giant's head is ~9 m wide (keep the camera ≥ 10 m from it); the camera must not stand inside the
+  town (buildings start at `clear` m from the centre); captions cover y ≈ 1300–1500 px, keep faces above.
+- Debug: `node work/probe.mjs "renderFrame(700); W.giant.userData.head.getWorldPosition(new L.THREE.Vector3())"`.
 
 ### vox: what to write
 Follow `skills/vox.md` steps 3–5. `setup` already copied the example to `src/story/` and registered it as

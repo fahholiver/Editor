@@ -112,7 +112,7 @@ QC per Motion's CLAUDE.md (clean decode, black/freeze, opening cuts, one 1 fps s
 Format `mindset_explainer` (style `spotlight_line`): follow its format file's "Engine and overrides" — black
 stage + spotlight + white figure in every shot, glides instead of the horror opening cuts, `score.json` music.
 
-**vintage / vox / cartoon** (`daily/studio/README.md`, its "what to write" section for the engine):
+**vintage / vox / cartoon / blocky** (`daily/studio/README.md`, its "what to write" section for the engine):
 ```bash
 cd /home/user/motion && python3 /home/user/Editor/daily/studio.py setup . <slug> "<Title>" _story_<account>.txt --account <account>
 python3 /home/user/Editor/daily/studio.py stills <slug> 1.5 4 9 ...      # -> <slug>/work/sheet.jpg
@@ -130,7 +130,8 @@ voice, preview approval) do NOT apply in the daily run: decide yourself. Finance
 then write the story; after `studio.py setup` write `<slug>/edit.json` + `work/score.json`, `pdfilm.py check <slug>`,
 then `studio.py stills / finish` as usual (render ≈ 2 min).
 `cartoon` (user890997140) = `.claude/skills/cartoon-audio-short` (steps 4.2–4.6), no captions, series overlays
-from `work/overlay.json`. vintage and cartoon render for 45–90 min: set them up first and run `finish` in the
+from `work/overlay.json`. `blocky` = 3D block figures + toy town (`daily/studio/README.md` "blocky"), one-word
+captions, ≈ 5 min render. vintage and cartoon render for 45–90 min: set them up first and run `finish` in the
 background while making the other accounts.
 
 ## 4. Music and sound (owner 2026-11-10: composed per scene, LOW under the voice)

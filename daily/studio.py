@@ -6,8 +6,9 @@ Accounts pick one with `"engine"` in daily/accounts.json (default `motion` = the
     vintage   2D Vintage  - flat cartoon characters in a hand-painted three.js world (Playwright frames)
     vox       Vox Style   - paper-collage case file: cut-outs, tape, grain, slamming headlines (Remotion)
     cartoon   bean-head cards in an inked, painted three.js world with DOF (.claude/skills/cartoon-audio-short)
+    blocky    3D block-figure characters in a low-poly toy town, one-word captions (kits/blocky)
 
-    python3 studio.py setup <root> <slug> "<Title>" <story.txt> --account <acc> [--engine vintage|vox|cartoon]
+    python3 studio.py setup <root> <slug> "<Title>" <story.txt> --account <acc> [--engine vintage|vox|cartoon|blocky]
     python3 studio.py stills <root>/<slug> <sec> [<sec> ...]        # contact sheet -> work/sheet.jpg
     python3 studio.py finish <root>/<slug> [--workers 2]            # -> <root>/output/<slug>_1080x1920.mp4 (1080x1080 for "aspect": "1:1")
 
@@ -33,8 +34,8 @@ sys.path.insert(0, HERE)
 
 import docstudio  # noqa: E402  finance / orbit / engfail = the owner's documentary skills (docstudio.py)
 
-ENGINES = ('vintage', 'vox', 'cartoon') + docstudio.DOC_ENGINES
-FRAME_ENGINES = ('vintage', 'cartoon')   # Playwright frame renderers (render.mjs)
+ENGINES = ('vintage', 'vox', 'cartoon', 'blocky') + docstudio.DOC_ENGINES
+FRAME_ENGINES = ('vintage', 'cartoon', 'blocky')   # Playwright frame renderers (render.mjs)
 CARTOON_KIT = os.path.join(os.path.dirname(HERE), '.claude', 'skills', 'cartoon-audio-short', 'kit')
 SHARED = ['tts.py', 'words.py', 'captions.py', 'srt.py', 'thumbnail.mjs', 'sheet.py', 'align.py', 'paper.py',
           'textures.py']
@@ -173,9 +174,20 @@ def setup(a):
     if not doc:
         open(cap, 'w').write(s)
     shutil.copytree(os.path.join(STUDIO, 'fonts'), os.path.join(d, 'fonts'), dirs_exist_ok=True)
+    if engine == 'blocky':   # one big word at a time, white with a heavy outline, ~70 % down the frame
+        if square:
+            sys.exit('engine blocky is 9:16 only')
+        s = open(cap).read()
+        for old, new in [('MAXW, MAXC, Y = 3, 16, 430', 'MAXW, MAXC, Y = 1, 16, 520'),
+                         ("'{\\\\c&H00F5FF&}'", "'{\\\\c&HFFFFFF&}'"),
+                         ('Style: Cap,Archivo Black,96,', 'Style: Cap,Archivo Black,112,'),
+                         ('0,1,7,4,2,60,60', '0,1,10,3,2,60,60')]:
+            assert old in s, 'captions.py changed - update the blocky patch (%s)' % old
+            s = s.replace(old, new)
+        open(cap, 'w').write(s)
     if doc:
         pass
-    elif engine == 'vintage':
+    elif engine in ('vintage', 'blocky'):
         patch_browser(d)
         if square:   # the three.js canvas and every Playwright viewport -> 1080 x 1080
             for f, old, new in [('web/main.js', 'const W = 1080, H = 1920;', 'const W = 1080, H = 1080;'),
@@ -274,6 +286,10 @@ def setup(a):
               'the cast in web/roman.js (then cat web/toonbase.js web/roman.js > web/toon.js), work/score.json%s; '
               'then studio.py stills / finish' % (os.path.join(os.path.dirname(CARTOON_KIT), 'SKILL.md'), n,
                                                   ', work/overlay.json' if c.get('format') == 'interactive_series' else ''))
+    elif engine == 'blocky':
+        print('\nnext: read %s (format blocky_3d) and web/story.js of the example; write work/PLAN.md, '
+              'web/story.js (N = %d: SHOTS, camAt, lightAt, sceneAt, castAt, fxAt), work/score.json; then studio.py stills / finish'
+              % (os.path.join(STUDIO, 'README.md'), n))
     elif engine == 'vintage':
         print('\nnext: read %s steps 3-6 and daily/studio/README.md; write work/PLAN.md, web/story.js (N = %d), '
               'web/main.js world, web/cast.js, work/score.json (music per scene + sfx); then studio.py stills / finish' % (guide, n))
