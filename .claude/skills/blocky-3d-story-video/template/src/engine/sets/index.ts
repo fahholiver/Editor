@@ -10,6 +10,7 @@ import { vfx, type Vfx } from "../vfx";
 import { buildCourtyard, FIRE_COURTYARD, WATER_COURTYARD, type CourtyardParams } from "./courtyard";
 import { buildVolcano, VOLCANO_DEFAULTS, type VolcanoParams } from "./volcano";
 import { buildKitchen, KITCHEN_DEFAULTS, type KitchenParams } from "./kitchen";
+import { buildToyTown, TOY_TOWN_DEFAULTS, type ToyTownParams } from "./toyTown";
 import { buildNightField, NIGHT_FIELD_DEFAULTS, type NightFieldParams } from "./nightField";
 
 /** a set may return effects it placed itself (e.g. flames on its fire bowls); the shot updates them every frame */
@@ -50,3 +51,5 @@ sets.add("volcano", (scene, p, seed) => {
   const q = p as Partial<VolcanoParams>;
   return buildVolcano(scene, { ...VOLCANO_DEFAULTS, ...q, houses: q.houses === null ? null : { ...VOLCANO_DEFAULTS.houses!, ...q.houses } }, seed);
 });
+
+sets.add("toyTown", (scene, p) => buildToyTown(scene, { ...TOY_TOWN_DEFAULTS, ...(p as Partial<ToyTownParams>) }));

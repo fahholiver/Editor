@@ -89,6 +89,7 @@ Poses snap into place in 2 to 4 frames and then hold. Start one on a word.
 | `fireCourtyard` | castle courtyard in dark red stone: high wall with a barred gate and battlements, corner towers, red carpet, red banners, torches | ceremonies, crowds, announcements | seen under `FIRE_WARM` only; not scored |
 | `waterCourtyard` | the same courtyard in pale stone with teal carpet and banners, no torches | the rival town's ceremonies | seen under `PEACH_HIGHKEY` only; not scored |
 | `volcano` | a huge ridged cone with glowing cracks over a plain, small houses at its foot; can erupt | the looming threat, the final image | seen under `DAY_SUN` and `NIGHT_EMBER`; not scored |
+| `toyTown` | a white cube city on a green plain seen from high up: blocks of flats with window grids, houses with pyramid roofs, trees, grey roads, a park plaza in the middle (radius ~110 studs clear), low-poly mountains, flat clouds | the "giant over the toy town" style: wide shots of the town, plaza talks, roof scenes with the `tower` effect | `TOY_DAY`, `TOY_DUSK`, `TOY_NIGHT` (tuned by eye) |
 
 Useful `setParams`:
 - `fireStreet` / `waterStreet`: `{ "flames": false }` puts the bowls out; `houses`: `{ "lit": 0 to 1 }` fraction of lit windows, `"sides": ["left", "right"]`, `"rightX"`, `"rightZ0"` for a far row, `"height"`, `"wall"`, `"roofColor"`; `ground`: `{ "stone", "stoneDark", "gap" }`; `"bowls": null` removes them. The kerb is at x = -9.5, houses start at x = -17, bowls stand at x = -7.6 every 16 studs from z = -4. The open street is x > -9.5.
@@ -98,6 +99,7 @@ Useful `setParams`:
 - `fireCourtyard` / `waterCourtyard`: the wall is at z = -22 (`wallZ`), 20 high, 70 wide; the carpet runs along x = 0 toward the camera. Stand actors near the origin, crowds either side of the carpet. `"carpet": null` removes it; `"torches": false`; colours: `stone`, `stoneDark`, `floor`, `banner`, `emblem`, `roof`. Use `"shadow": { "focus": [0, 0, -8], "extent": 50 }`.
 - `volcano`: the cone's base centre is 260 studs away (`distance`), 170 high. `"erupt": true` adds a fire column, flying embers, lava bombs and dark smoke; `"lavaGlow"` (1.6; use 3 at night) brightens the cracks; `"houses": null` removes the houses or `{ "lit": 0 to 1 }` lights their windows. Put the camera near the origin looking up at about [0, 60, -240]; an actor at the origin with `yaw: 180` is seen from behind, looking at it. Use `"shadow": { "focus": [0, 0, -200], "extent": 260 }` by day.
 - `aerialKingdoms`: camera about 180 studs up looking down the canal (-Z); use `"shadow": { "focus": [0, 0, -600], "extent": 700 }`. No actors (they would be invisible at that height).
+- `toyTown`: `"y"` moves the whole town down (use `-(floors * 3 + 0.4) * 5.2 / 2.45` to stand actors on the roof of a `tower` of that many floors: 11 floors -> -70.9, 12 -> -77.25); `"lit"` 0 to 1.5 lights the windows (1.2 at night); `"clear"` (52 m) the plaza radius, `"seed"`, `"grass"`, `"mountains": false`, `"clouds"`. Wide shots need `"shadow": { "focus": [0, 40, -20], "extent": 120 }`.
 
 ## 5. Looks
 | Look | Mood | Status |
@@ -110,6 +112,7 @@ Useful `setParams`:
 | `FIRE_WARM` | warm orange day | starting values; too bright |
 | `PEACH_HIGHKEY` | pale warm daylight, soft | retuned once; colour balance matches the reference, still darker than it |
 | `INTERIOR_NEUTRAL` | indoor daylight | starting values; too dark as is. Use this override: `"lookOverrides": { "lights": { "hemi": { "sky": "#e6ddd2", "ground": "#8a7a6a", "intensity": 1.9 }, "key": { "color": "#fff0dc", "intensity": 1.8, "from": [0.5, 0.8, 0.7], "shadow": true } } }` |
+| `TOY_DAY` / `TOY_DUSK` / `TOY_NIGHT` | blue day, orange-violet dusk, deep blue night with thin fog for the long `toyTown` views | tuned by eye only |
 
 The arc that suits this style: bright day for the set-up, dusk for the turn, night for the big event.
 A `lookOverrides` group replaces the whole group. `lights` = `{ hemi: {sky, ground, intensity}, key: {color, intensity, from: [x, y, z], shadow} }` where `from` is the direction the light comes from; put it on the camera's side or faces go dark. `fog` = `{color, density}`. `post.bloom` = `{strength, radius, threshold}`.
@@ -129,6 +132,8 @@ All positions are in studs.
 | any effect | `"follow": <index of an actor in the shot>`, `"lag": frames`: the effect travels with that actor, trailing by `lag` frames (a cloud over a walker: lag 6 to 8) |
 | `props` | `items`: list of `{ shape: "box" or "cyl", pos (centre), size [w, h, d] or [radius, height], color, rotX, rotY, rotZ, glow }` | plain matte blocks for things the sets lack: a well, a boat, a cart, a dish on a table, something held out. They read as toys; keep them small in frame or in the background |
 | `water` | `pos`, `size` [w, length], `deep`, `light`, `line`, `lineAmount`, `foam`, `glint`, `glintGain` | a flat water surface with drifting ripple lines. Day defaults are milky turquoise; night: `"deep": "#0f4a34", "light": "#2f8a58", "line": "#9fe0b8", "lineAmount": 0.38` |
+| `giant` | `pos` [x, z], `y` (same shift as the set), `scale` (5 = about 106 studs tall), `yaw`, `keys`: `[{ f, lean, head: [yaw, pitch, roll], jaw 0..1, eyes 0..1 (1 open, 0.4 squint), armL / armR: [pitch, spread], glow, dx, dy, dz }]` (smoothstep between keys; `"ease": "snap"` for a bite) | a shaggy black block creature with glowing eyes and a mouth full of light. `lean` tips it forward from the hips; give the head a positive pitch about equal to the lean to keep the face toward the camera. With scale 5 at z = -50, lean 0.95 and dy 12 put the mouth on the roof of an 11-floor tower |
+| `tower` | `pos` [x, z], `y`, `floors` (12), `lit`, `keys`: `[{ f, floors, bitten 0..4 }]`, `debrisAt` (local frame), `debrisFrom` [x, y, z] | a 19-stud-wide block of flats, 6.4 studs a floor. A fractional `floors` grows the top floor back with an overshoot; `bitten` removes quarters of the top floor (back-left first) and debris falls from `debrisFrom` |
 
 ## 7. Sound
 | What | How |
