@@ -131,7 +131,7 @@ S("dinner", c, "TOY_DUSK", lit=0.6, actors=[],
 # 12. "and the building grows back": day, the top floor grows on "grows"
 c = 65; g0 = lf(68, c)
 S("grow", c, "TOY_DAY", actors=[],
-  camera=cam([50, 12, 110], [0, 66, 0], [44, 14, 96], [0, 70, 0], fov=40, shake=IMPACT(g0 + 8, 0.4)),
+  camera=cam([42, 16, 88], [0, 60, 0], [38, 18, 80], [0, 64, 0], fov=40, shake=IMPACT(g0 + 8, 0.4)),
   vfx=[tower([{"f": 0, "floors": 11}, {"f": g0, "floors": 11}, {"f": g0 + 14, "floors": 12, "ease": "linear"}])],
   shadow={"focus": [0, 40, 0], "extent": 90}, sound="whoosh")
 

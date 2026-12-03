@@ -7,6 +7,7 @@ Accounts pick one with `"engine"` in daily/accounts.json (default `motion` = the
     vox       Vox Style   - paper-collage case file: cut-outs, tape, grain, slamming headlines (Remotion)
     cartoon   bean-head cards in an inked, painted three.js world with DOF (.claude/skills/cartoon-audio-short)
     blocky    3D block-figure characters in a low-poly toy town, one-word captions (kits/blocky)
+    blocky3d  the owner's skill blocky-3d-story-video (Three.js + Remotion): avatars with face decals, sets, the giant + toy town
 
     python3 studio.py setup <root> <slug> "<Title>" <story.txt> --account <acc> [--engine vintage|vox|cartoon|blocky]
     python3 studio.py stills <root>/<slug> <sec> [<sec> ...]        # contact sheet -> work/sheet.jpg
@@ -34,8 +35,9 @@ sys.path.insert(0, HERE)
 
 import docstudio  # noqa: E402  finance / orbit / engfail = the owner's documentary skills (docstudio.py)
 
-ENGINES = ('vintage', 'vox', 'cartoon', 'blocky') + docstudio.DOC_ENGINES
+ENGINES = ('vintage', 'vox', 'cartoon', 'blocky', 'blocky3d') + docstudio.DOC_ENGINES
 FRAME_ENGINES = ('vintage', 'cartoon', 'blocky')   # Playwright frame renderers (render.mjs)
+BLOCKY3D_KIT = os.path.join(os.path.dirname(HERE), '.claude', 'skills', 'blocky-3d-story-video', 'template')
 CARTOON_KIT = os.path.join(os.path.dirname(HERE), '.claude', 'skills', 'cartoon-audio-short', 'kit')
 SHARED = ['tts.py', 'words.py', 'captions.py', 'srt.py', 'thumbnail.mjs', 'sheet.py', 'align.py', 'paper.py',
           'textures.py']
@@ -148,6 +150,10 @@ def setup(a):
         os.replace(os.path.join(d, 'audio.py'), os.path.join(d, 'audio', 'audio.py'))   # becomes audio_example.py below
         for f in ('timing.py', 'mix.py', 'finish.sh', 'sheet.py'):   # the daily run makes voice, timing and mix itself
             os.remove(os.path.join(d, f))
+    elif engine == 'blocky3d':   # the owner's skill engine (Three.js + Remotion): avatars, sets, giant, toy town
+        if square:
+            sys.exit('engine blocky3d is 9:16 only')
+        shutil.copytree(BLOCKY3D_KIT, d, dirs_exist_ok=True, ignore=shutil.ignore_patterns('node_modules', '__pycache__', 'out'))
     else:
         shutil.copytree(os.path.join(STUDIO, 'kits', engine), d, dirs_exist_ok=True,
                         ignore=shutil.ignore_patterns('node_modules', '__pycache__'))
@@ -161,7 +167,8 @@ def setup(a):
         pass
     # music written per scene: audio.py runs score.py on work/score.json (rewritten for each video)
     else:
-      os.replace(os.path.join(d, 'audio', 'audio.py'), os.path.join(d, 'audio', 'audio_example.py'))
+      if os.path.exists(os.path.join(d, 'audio', 'audio.py')):   # blocky3d has no example cue sheet
+        os.replace(os.path.join(d, 'audio', 'audio.py'), os.path.join(d, 'audio', 'audio_example.py'))
       open(os.path.join(d, 'audio', 'audio.py'), 'w').write(AUDIO_RUNNER)
     # captions in a bundled font that has every accent (Arial Black is not installed on the cloud machine)
     cap = os.path.join(d, 'tools', 'captions.py')
@@ -205,6 +212,8 @@ def setup(a):
             open(os.path.join(d, 'tools', 'kit.py'), 'w').write(kit)
             shutil.copy2(os.path.join(STUDIO, 'tools', 'overlay.py'), os.path.join(d, 'tools', 'overlay.py'))
             json.dump({'part': 1, 'circles': [], 'choice': None}, open(os.path.join(d, 'work', 'overlay.json'), 'w'))
+    elif engine == 'blocky3d':
+        pass   # the Remotion project is the skill template as is
     else:
         shutil.copytree(os.path.join(d, 'src', 'window'), os.path.join(d, 'src', 'story'))
         open(os.path.join(d, 'src', 'Root.tsx'), 'w').write(VOX_ROOT % {'H': H})
@@ -231,6 +240,8 @@ def setup(a):
     json.dump([{'w': w, 's': s, 'e': e} for w, s, e in words],
               open(os.path.join(d, 'work', 'words.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     shutil.copy(a.story, os.path.join(d, 'script.txt'))
+    if engine == 'blocky3d':
+        blocky3d_project(d, a.story, words, dur)
 
     doc_next = docstudio.setup(d, engine, c, wav, words, a.story) if doc else None
 
@@ -286,6 +297,11 @@ def setup(a):
               'the cast in web/roman.js (then cat web/toonbase.js web/roman.js > web/toon.js), work/score.json%s; '
               'then studio.py stills / finish' % (os.path.join(os.path.dirname(CARTOON_KIT), 'SKILL.md'), n,
                                                   ', work/overlay.json' if c.get('format') == 'interactive_series' else ''))
+    elif engine == 'blocky3d':
+        print('\nnext: read %s "blocky3d" and the skill references it names; write work/PLAN.md, %s/make_story.py '
+              '(start from make_story_example.py: shots cued on the word indexes printed above), work/score.json; '
+              'then studio.py stills / finish (render about 1.2 s per frame: run finish in the background)'
+              % (os.path.join(STUDIO, 'README.md'), os.path.join(d, B3D)))
     elif engine == 'blocky':
         print('\nnext: read %s (format blocky_3d) and web/story.js of the example; write work/PLAN.md, '
               'web/story.js (N = %d: SHOTS, camAt, lightAt, sceneAt, castAt, fxAt), work/score.json; then studio.py stills / finish'
@@ -296,6 +312,72 @@ def setup(a):
     else:
         print('\nnext: read %s steps 3-5 and daily/studio/README.md; rewrite src/story/ (DURATION = %d), '
               'work/score.json (music per scene + sfx); then studio.py stills / finish' % (guide, -(-n // 30)))
+
+
+B3D = 'projects/story'   # the skill engine's project folder inside <slug>
+
+
+def blocky3d_project(d, story, words, dur):
+    """projects/story/ of the skill engine: words (from the TTS, no Whisper), script, cast, example make_story.py"""
+    p = os.path.join(d, B3D)
+    os.makedirs(os.path.join(p, 'audio'), exist_ok=True)
+    json.dump({'speech_end': round(float(words[-1][2]), 3), 'duration': round(dur, 3),
+               'words': [{'w': w, 't': round(float(s), 3), 'end': round(float(e), 3)} for w, s, e in words]},
+              open(os.path.join(p, 'words.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    shutil.copy(story, os.path.join(p, 'script.txt'))
+    ex = os.path.join(d, 'projects', 'toy-giant')
+    shutil.copy(os.path.join(ex, 'cast.json'), os.path.join(p, 'cast.json'))
+    s = open(os.path.join(ex, 'make_story.py')).read().replace('"audio/toy-giant.wav"', 'None')
+    open(os.path.join(p, 'make_story_example.py'), 'w').write(s)
+
+
+def blocky3d_final(d, m, keep=None):
+    """make_story.py -> story.json -> build-video.ts -> final.json, stretched to the voice length, scale 1, no audio"""
+    p = os.path.join(d, B3D)
+    if not os.path.exists(os.path.join(p, 'make_story.py')):
+        sys.exit('write %s/make_story.py first (start from make_story_example.py)' % p)
+    run([sys.executable, 'make_story.py'], p)
+    run(['npx', 'tsx', 'scripts/build-video.ts', B3D], d)
+    f = json.load(open(os.path.join(p, 'final.json'), encoding='utf-8'))
+    shots = f['shots']['shots']
+    want = int(round(m['duration'] * 30)) + 1
+    have = sum(s['frames'] for s in shots)
+    shots[-1]['frames'] += want - have   # the picture ends with the voice track (mix + mux use -shortest)
+    if shots[-1]['frames'] < 10:
+        sys.exit('the last shot would be %d frames: start it earlier' % shots[-1]['frames'])
+    f['audio'] = None
+    f['scale'] = 1   # supersampling x2 is ~7 h on this CPU; x1 is about 1.2 s a frame
+    json.dump(f, open(os.path.join(p, 'final.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    return f
+
+
+def blocky3d_stills(d, m, secs, out):
+    """one frame per requested second (captions included), rendered in one Remotion pass"""
+    f = blocky3d_final(d, m)
+    shots, starts, t = f['shots']['shots'], [], 0
+    for s in shots:
+        starts.append(t)
+        t += s['frames']
+    pick, caps = [], []
+    for k, sec in enumerate(secs):
+        fr = min(t - 1, int(round(float(sec) * 30)))
+        i = max(j for j in range(len(shots)) if starts[j] <= fr)
+        s = dict(shots[i], id='%s_%d' % (shots[i]['id'], k), frames=1, startAt=fr - starts[i])
+        pick.append(s)
+        cw = [c for c in f['captions'] if c['f'] <= fr]
+        if cw:
+            caps.append(dict(cw[-1], f=k))
+    g = dict(f, captions=caps)
+    g['shots'] = dict(f['shots'], shots=pick)
+    json.dump(g, open(os.path.join(d, B3D, 'stills.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    _, shell = chromium()
+    cmd = ['npx', 'remotion', 'render', 'src/index.ts', 'Final', out, '--props=' + B3D + '/stills.json', '--sequence',
+           '--image-format=jpeg', '--gl=angle', '--timeout=240000', '--concurrency=2']
+    if shell:
+        cmd.append('--browser-executable=' + shell)
+    run(cmd, d)
+    for x in glob.glob(os.path.join(out, '*.jpeg')):   # tools/sheet.py reads *.jpg
+        os.replace(x, x[:-5] + '.jpg')
 
 
 def sheet(d, src, out):
@@ -311,6 +393,8 @@ def stills(a):
     os.makedirs(out)
     if m['engine'] in docstudio.DOC_ENGINES:
         docstudio.stills(d, m['engine'], a.secs, out)
+    elif m['engine'] == 'blocky3d':
+        blocky3d_stills(d, m, a.secs, out)
     elif m['engine'] in FRAME_ENGINES:
         frames = ','.join(str(min(m['frames'] - 1, int(round(float(s) * 30)))) for s in a.secs)
         run(['node', 'render.mjs', out, frames], d)
@@ -393,6 +477,20 @@ def finish(a):
         run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-vf', 'scale=1080:1920:force_original_aspect_ratio=decrease,'
              'pad=1080:1920:(ow-iw)/2:(oh-ih)/2,fps=30', '-t', '%.3f' % (dur + 0.15), '-c:v', 'libx264', '-profile:v', 'high',
              '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', mp4], d)
+        print('->', mp4)
+        return qc(d, mp4, dur)
+    if m['engine'] == 'blocky3d':
+        blocky3d_final(d, m)
+        _, shell = chromium()
+        cmd = ['npx', 'remotion', 'render', 'src/index.ts', 'Final', 'work/video_silent.mp4', '--props=' + B3D + '/final.json',
+               '--muted', '--gl=angle', '--crf=16', '--timeout=240000', '--concurrency=%d' % max(1, a.workers)]
+        if shell:
+            cmd.append('--browser-executable=' + shell)
+        run(cmd, d)
+        mix = sound(d)
+        run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'work/video_silent.mp4', '-i', mix, '-map', '0:v',
+             '-map', '1:a', '-c:v', 'libx264', '-profile:v', 'high', '-crf', '20', '-preset', 'medium',
+             '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', mp4], d)
         print('->', mp4)
         return qc(d, mp4, dur)
     if m['engine'] in FRAME_ENGINES:
