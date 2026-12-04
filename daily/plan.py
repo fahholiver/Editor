@@ -56,6 +56,12 @@ def format_look(c):
         c['words'] = DRAMA_WORDS.get(c.get('language'), c.get('words'))
     if c.get('visual_style') is None:
         c.pop('visual_style', None)
+    # fast speech (owner 2026-12-04): the voice is sped up by speech_speed in studio.py setup, so the story needs that
+    # many times more words to keep the video length (seconds) - done once (words_base keeps the original range)
+    sp = float(c.get('speech_speed') or 1)
+    if abs(sp - 1) > 0.01 and c.get('words') and 'words_base' not in c:
+        c['words_base'] = list(c['words'])
+        c['words'] = [int(round(w * sp)) for w in c['words']]
     return c
 
 

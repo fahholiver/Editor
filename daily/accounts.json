@@ -1,8 +1,8 @@
 {
-  "_comment": "Technical details per account. WHO posts, WHEN (London time), the format/engine, the repost accounts and whether a story is generated come from the owner's Google Sheet 'Buffer Contas' (daily/sheet.py); the sheet's values replace post_time/tz/language/format/engine/visual_style/also_post_to here, and only its Gerar=s accounts get a story. A sheet account missing here takes _languages[<language>] (voices, words, seconds) + _default. language -> locales/<language>.md, format -> formats/<format>.md. seconds = video length, words = matching text length. Voices: ElevenLabs id first, Edge voice = free fallback. engine: motion | vintage | vox | cartoon | blocky | blocky3d (daily/studio.py). aspect 9:16 | 1:1 (vintage/vox). music_bed false = no channel background track. Without the sheet (and no cached copy in Drive _state/accounts_sheet.csv) this file alone is used, as before. Viral lab (daily/viral_lab.py): optional niche_keywords [extra TikTok search words], viral_min_plays (default 100000), viral_threshold (approval bar 0-100, minimum and default 80; the hook criterion must be >= 9 in every video).",
+  "_comment": "Technical details per account. WHO posts, WHEN (London time), the format/engine, the repost accounts and whether a story is generated come from the owner's Google Sheet 'Buffer Contas' (daily/sheet.py); the sheet's values replace post_time/tz/language/format/engine/visual_style/also_post_to here, and only its Gerar=s accounts get a story. A sheet account missing here takes _languages[<language>] (voices, words, seconds) + _default. language -> locales/<language>.md, format -> formats/<format>.md. seconds = video length, words = matching text length. Voices: ElevenLabs id first, Edge voice = free fallback. engine: motion | vintage | vox | cartoon | blocky | blocky3d (daily/studio.py). aspect 9:16 | 1:1 (vintage/vox). music_bed false = no channel background track. speech_speed (e.g. 1.6) = the voice is sped up that much in studio.py setup and the story gets that many times more words. Without the sheet (and no cached copy in Drive _state/accounts_sheet.csv) this file alone is used, as before. Viral lab (daily/viral_lab.py): optional niche_keywords [extra TikTok search words], viral_min_plays (default 100000), viral_threshold (approval bar 0-100, minimum and default 80; the hook criterion must be >= 9 in every video).",
   "mandraketoons": {
     "language": "en-GB",
-    "format": "confession", "engine": "blocky3d", "aspect": "9:16",
+    "format": "confession", "engine": "blocky3d", "speech_speed": 1.6, "aspect": "9:16",
     "post_time": "14:00",
     "tz": "Europe/London",
     "words": [150, 195],
@@ -26,7 +26,7 @@
   },
   "anna.20263": {
     "language": "de-DE",
-    "format": "rule_horror", "engine": "blocky3d", "aspect": "9:16",
+    "format": "rule_horror", "engine": "blocky3d", "speech_speed": 1.6, "aspect": "9:16",
     "post_time": "16:00",
     "tz": "Europe/Berlin",
     "words": [120, 155],
@@ -60,7 +60,7 @@
         "tz": "Europe/Paris"
       }
     ],
-    "engine": "blocky3d", "aspect": "9:16"
+    "engine": "blocky3d", "speech_speed": 1.6, "aspect": "9:16"
   },
   "thai.1382": {
     "language": "de-DE",
@@ -71,7 +71,7 @@
     "elevenlabs_voice": "",
     "seconds": [61, 80],
     "edge_voice": "de-DE-KillianNeural",
-    "engine": "blocky3d",
+    "engine": "blocky3d", "speech_speed": 1.6,
     "aspect": "9:16",
     "music_bed": false
   },
@@ -84,7 +84,7 @@
     "elevenlabs_voice": "",
     "seconds": [61, 85],
     "edge_voice": "fr-FR-RemyMultilingualNeural",
-    "engine": "blocky3d",
+    "engine": "blocky3d", "speech_speed": 1.6,
     "aspect": "9:16",
     "music_bed": false
   },

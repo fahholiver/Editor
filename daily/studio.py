@@ -232,6 +232,14 @@ def setup(a):
     tts = os.path.join(d, 'work', 'tts')
     dur, sr, words = voiceover.build(a.story, tts, provider, voice, edge_voice)
     wav = os.path.join(tts, 'narration.wav')
+    sp = a.speed or float(c.get('speech_speed') or 1)   # fast speech (owner 2026-12-04: 1.5x to 1.8x)
+    if abs(sp - 1) > 0.01 and not doc:
+        slow = wav.replace('.wav', '_1x.wav')
+        os.replace(wav, slow)
+        subprocess.check_call(['ffmpeg', '-y', '-loglevel', 'error', '-i', slow, '-af', 'atempo=%.3f' % sp, wav])
+        words = [(w, s / sp, e / sp) for w, s, e in words]
+        dur = wav_len(wav)
+        print('fast speech: voice x%.2f -> %.2f s' % (sp, dur))
     ff = ['ffmpeg', '-y', '-loglevel', 'error', '-i', wav]
     subprocess.check_call(ff + ['-c:a', 'libmp3lame', '-b:a', '192k', os.path.join(d, 'voice.mp3')])
     subprocess.check_call(ff + ['-ar', '48000', '-ac', '2', os.path.join(d, 'audio', 'voice48.wav')])
@@ -571,6 +579,7 @@ def main():
     s.add_argument('--engine', choices=ENGINES)
     s.add_argument('--provider', default='auto', choices=['auto', 'elevenlabs', 'edge'])
     s.add_argument('--voice')
+    s.add_argument('--speed', type=float, help='voice speed (default: the account\'s speech_speed, else 1)')
     t = sub.add_parser('stills')
     t.add_argument('dir')
     t.add_argument('secs', nargs='+')
