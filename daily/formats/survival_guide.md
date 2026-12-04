@@ -1,5 +1,9 @@
 # Format: survival_guide — "Blackout": what to do (and NOT do) when the power is gone for days
 
+> **Engine from 2026-12-04: `blocky3d`, 9:16** (owner): the account's fixed cast and protagonist in a supermarket
+> uniform (`daily/studio/blocky3d_cast/<account>.json`, rules in `daily/studio/README.md` "blocky3d"). Where this file
+> names another engine, frame or set, keep the mood and colours and build it with blocky3d.
+
 Owner's idea (2026-11-10) for **thai.1382** (German, from 2026-11-11), engine **vox** (paper-collage case file,
 see `daily/studio/README.md`), **1:1 (1080×1080)**. It is **not horror**: a calm, useful, practical survival
 guide for German households about a cyberattack on the grid or a power cut lasting several days. Write

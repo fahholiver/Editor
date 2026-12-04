@@ -1,5 +1,9 @@
 # Format: rule_horror — "If X, do Y" horror (the Check the Radiator / deer-and-porch-light style)
 
+> **Engine from 2026-12-04: `blocky3d`, 9:16** (owner): the account's fixed cast and protagonist in a supermarket
+> uniform (`daily/studio/blocky3d_cast/<account>.json`, rules in `daily/studio/README.md` "blocky3d"). Where this file
+> names another engine, frame or set, keep the mood and colours and build it with blocky3d.
+
 Follow the 5-step formula in `STORY_BRIEF.md`. Model: *"In our town, there's one rule. If a deer is standing in
 your yard at night, never turn on the porch light."*
 

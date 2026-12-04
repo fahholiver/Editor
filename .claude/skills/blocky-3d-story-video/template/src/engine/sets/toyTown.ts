@@ -181,16 +181,17 @@ export function setTower(t, floors, bitten = 0, order = [2, 0, 1, 3]) {
 }
 
 // ---------------------------------------------------------------- the giant (10 m tall before `scale`; hip pivot at y = 4)
-export function makeGiant() {
+export function makeGiant(o: any = {}) {
+  const FUR = o.fur ?? "#15151b", FUR2 = o.fur2 ?? "#1d1d25", FUR3 = o.fur3 ?? "#0e0e12";
   const g = new THREE.Group(), u: any = {};
   const furM = mat("#ffffff", { vertexColors: true, roughness: 1 });
   const fur = (w, h, d, x, y, z, seed, dens = 1) => {
     const b = new Batch();
-    b.box(w, h, d, x, y, z, "#15151b");
+    b.box(w, h, d, x, y, z, FUR);
     const n = Math.floor((w * h + h * d + w * d) * 14 * dens);
     for (let i = 0; i < n; i++) {
       const r1 = rnd(seed + i * 1.3), r2 = rnd(seed + i * 2.1), r3 = rnd(seed + i * 3.7), side = Math.floor(rnd(seed + i * 5.3) * 4);
-      const yy = y - h / 2 + r1 * h, L = 0.25 + r2 * 0.45, col = r3 > 0.5 ? "#1d1d25" : "#0e0e12";
+      const yy = y - h / 2 + r1 * h, L = 0.25 + r2 * 0.45, col = r3 > 0.5 ? FUR2 : FUR3;
       let px = x, pz = z, ry = 0;
       if (side === 0) { px = x + w / 2; pz = z + (r2 - 0.5) * d; ry = 0; }
       if (side === 1) { px = x - w / 2; pz = z + (r2 - 0.5) * d; ry = Math.PI; }
@@ -211,17 +212,17 @@ export function makeGiant() {
     const sh = new THREE.Group(); sh.position.set(s * 1.5, 3.1, 0); torso.add(sh);
     sh.add(fur(0.7, 5.2, 0.7, 0, -2.5, 0, 31 + s));
     const fingers = new Batch();
-    for (let i = 0; i < 4; i++) fingers.box(0.12, 0.9, 0.12, (i - 1.5) * 0.16, -5.5, 0.05 * (i % 2), "#101014", 0, null, 0.15 * (i - 1.5) * 0.3);
+    for (let i = 0; i < 4; i++) fingers.box(0.12, 0.9, 0.12, (i - 1.5) * 0.16, -5.5, 0.05 * (i % 2), FUR3, 0, null, 0.15 * (i - 1.5) * 0.3);
     sh.add(fingers.build(furM)); arms.push(sh);
   }
   const head = new THREE.Group(); head.position.y = 3.4; torso.add(head);
   head.add(fur(1.7, 1.1, 1.5, 0, 1.25, 0, 41, 0.5));
-  const hb = new Batch(); hb.box(0.18, 0.7, 0.18, -0.6, 2.0, 0, "#0c0c10", 0, null, 0, 0.35); hb.box(0.18, 0.7, 0.18, 0.6, 2.0, 0, "#0c0c10", 0, null, 0, -0.35);
+  const hb = new Batch(); const HORN = o.horns ?? "#0c0c10"; hb.box(0.18, 0.7, 0.18, -0.6, 2.0, 0, HORN, 0, null, 0, 0.35); hb.box(0.18, 0.7, 0.18, 0.6, 2.0, 0, HORN, 0, null, 0, -0.35);
   head.add(hb.build(furM));
-  const eyeM = new THREE.MeshBasicMaterial({ color: "#eaf6ff", fog: false });
+  const eyeM = new THREE.MeshBasicMaterial({ color: o.eyes ?? "#eaf6ff", fog: false });
   const eyes = [];
   for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.22, 0.1), eyeM); e.position.set(s * 0.4, 1.36, 0.95); head.add(e); eyes.push(e); }
-  const inner = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.62, 0.5), new THREE.MeshBasicMaterial({ color: "#ffcf7a", fog: false })); inner.position.set(0, 0.42, 0.42); head.add(inner);
+  const inner = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.62, 0.5), new THREE.MeshBasicMaterial({ color: o.mouth ?? "#ffcf7a", fog: false })); inner.position.set(0, 0.42, 0.42); head.add(inner);
   const teeth = new Batch();
   for (let i = 0; i < 9; i++) teeth.box(0.1, 0.16, 0.08, -0.6 + i * 0.15, 0.62, 0.74, "#f4efe2", 0, null, 0, 0, Math.PI / 4);
   head.add(teeth.build(mat("#ffffff", { vertexColors: true }), false));
@@ -229,7 +230,7 @@ export function makeGiant() {
   jaw.add(fur(1.6, 0.6, 1.45, 0, -0.32, 0.62, 51, 0.4));
   const jt = new Batch(); for (let i = 0; i < 8; i++) jt.box(0.1, 0.14, 0.08, -0.52 + i * 0.15, -0.01, 1.3, "#f4efe2", 0, null, 0, 0, Math.PI / 4);
   jaw.add(jt.build(mat("#ffffff", { vertexColors: true }), false));
-  const light = new THREE.PointLight("#ffb35c", 0, 45, 1.2); light.position.set(0, 0.5, 1.6); head.add(light);
+  const light = new THREE.PointLight(o.mouth ?? "#ffb35c", 0, 45, 1.2); light.position.set(0, 0.5, 1.6); head.add(light);
   g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
   Object.assign(u, { hips, torso, head, jaw, arms, legs, eyes, inner, light });
   g.userData = u;

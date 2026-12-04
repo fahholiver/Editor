@@ -132,7 +132,10 @@ then `studio.py stills / finish` as usual (render ≈ 2 min).
 `cartoon` (user890997140) = `.claude/skills/cartoon-audio-short` (steps 4.2–4.6), no captions, series overlays
 from `work/overlay.json`. `blocky` = 3D block figures + toy town (`daily/studio/README.md` "blocky"), one-word
 captions, ≈ 5 min render. `blocky3d` = the skill `blocky-3d-story-video` (`daily/studio/README.md` "blocky3d":
-write `<slug>/projects/story/make_story.py` from the example), ≈ 1.2 s/frame: run `finish --workers 3` in the background. vintage and cartoon render for 45–90 min: set them up first and run `finish` in the
+write `<slug>/projects/story/make_story.py` from the example), ≈ 0.7 s/frame: run `finish --workers 3` in the background.
+Since 2026-12-04 ALL five accounts use blocky3d, each with its fixed cast and protagonist in a supermarket uniform
+(`daily/studio/blocky3d_cast/`; Mandraketoon on mandraketoons): never name a store. Five renders ≈ 2 h: set up and
+start them one after another, each `finish` in the background, and publish each as soon as it is done. vintage and cartoon render for 45–90 min: set them up first and run `finish` in the
 background while making the other accounts.
 
 ## 4. Music and sound (owner 2026-11-10: composed per scene, LOW under the voice)

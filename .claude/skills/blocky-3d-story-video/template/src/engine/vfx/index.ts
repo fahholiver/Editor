@@ -440,10 +440,10 @@ vfx.add("props", (p) => {
 });
 
 // ---------------------------------------------------------------- giant over the toy town (see sets/toyTown.ts)
-// { pos:[x,z], y (shift down for roof shots), yaw (deg), scale (5.5 = ~117 studs tall), keys:[{ f, lean, head:[yaw,pitch,roll], jaw, eyes, armL:[pitch,spread], armR, glow, dx, dy, dz }] }
+// { pos:[x,z], y (shift down for roof shots), yaw (deg), scale (5.5 = ~117 studs tall), fur/fur2/fur3/eyes/mouth/horns colours, keys:[{ f, lean, head:[yaw,pitch,roll], jaw, eyes, armL:[pitch,spread], armR, glow, dx, dy, dz }] }
 import { makeGiant, poseGiant, makeTower, setTower, keyed, M as TOY_M } from "../sets/toyTown";
 vfx.add("giant", (p) => {
-  const g = makeGiant(), holder = new THREE.Group();
+  const g = makeGiant({ fur: p.fur, fur2: p.fur2, fur3: p.fur3, eyes: p.eyes, mouth: p.mouth, horns: p.horns }), holder = new THREE.Group();
   holder.add(g);
   const s = TOY_M * (p.scale ?? 5.5), base = [p.pos?.[0] ?? 0, p.y ?? 0, p.pos?.[1] ?? 0];
   g.scale.setScalar(s);

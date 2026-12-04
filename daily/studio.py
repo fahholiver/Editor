@@ -205,15 +205,13 @@ def setup(a):
                 t = open(p).read()
                 assert old in t, '%s changed - update the square patch' % f
                 open(p, 'w').write(t.replace(old, new))
-    elif engine == 'cartoon':
+    elif engine in ('cartoon', 'blocky3d'):   # blocky3d: the Remotion project is the skill template as is
         if c.get('format') == 'interactive_series':   # part tag / red circle / choice card over the frames
             kit = open(os.path.join(HERE, 'styles', 'series_kit.py')).read().replace(
                 "LANG = 'fr'", "LANG = '%s'" % c['language'][:2])
             open(os.path.join(d, 'tools', 'kit.py'), 'w').write(kit)
             shutil.copy2(os.path.join(STUDIO, 'tools', 'overlay.py'), os.path.join(d, 'tools', 'overlay.py'))
             json.dump({'part': 1, 'circles': [], 'choice': None}, open(os.path.join(d, 'work', 'overlay.json'), 'w'))
-    elif engine == 'blocky3d':
-        pass   # the Remotion project is the skill template as is
     else:
         shutil.copytree(os.path.join(d, 'src', 'window'), os.path.join(d, 'src', 'story'))
         open(os.path.join(d, 'src', 'Root.tsx'), 'w').write(VOX_ROOT % {'H': H})
@@ -241,7 +239,7 @@ def setup(a):
               open(os.path.join(d, 'work', 'words.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     shutil.copy(a.story, os.path.join(d, 'script.txt'))
     if engine == 'blocky3d':
-        blocky3d_project(d, a.story, words, dur)
+        blocky3d_project(d, a.story, words, dur, a.account)
 
     doc_next = docstudio.setup(d, engine, c, wav, words, a.story) if doc else None
 
@@ -300,7 +298,7 @@ def setup(a):
     elif engine == 'blocky3d':
         print('\nnext: read %s "blocky3d" and the skill references it names; write work/PLAN.md, %s/make_story.py '
               '(start from make_story_example.py: shots cued on the word indexes printed above), work/score.json; '
-              'then studio.py stills / finish (render about 1.2 s per frame: run finish in the background)'
+              'then studio.py stills / finish (render about 0.7 s per frame: run finish in the background)'
               % (os.path.join(STUDIO, 'README.md'), os.path.join(d, B3D)))
     elif engine == 'blocky':
         print('\nnext: read %s (format blocky_3d) and web/story.js of the example; write work/PLAN.md, '
@@ -317,8 +315,9 @@ def setup(a):
 B3D = 'projects/story'   # the skill engine's project folder inside <slug>
 
 
-def blocky3d_project(d, story, words, dur):
-    """projects/story/ of the skill engine: words (from the TTS, no Whisper), script, cast, example make_story.py"""
+def blocky3d_project(d, story, words, dur, account=None):
+    """projects/story/ of the skill engine: words (from the TTS, no Whisper), script, the account's fixed cast
+    (studio/blocky3d_cast/<account>.json, else _default.json), the giant's colours, example make_story.py"""
     p = os.path.join(d, B3D)
     os.makedirs(os.path.join(p, 'audio'), exist_ok=True)
     json.dump({'speech_end': round(float(words[-1][2]), 3), 'duration': round(dur, 3),
@@ -326,9 +325,20 @@ def blocky3d_project(d, story, words, dur):
               open(os.path.join(p, 'words.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     shutil.copy(story, os.path.join(p, 'script.txt'))
     ex = os.path.join(d, 'projects', 'toy-giant')
-    shutil.copy(os.path.join(ex, 'cast.json'), os.path.join(p, 'cast.json'))
+    cd = os.path.join(STUDIO, 'blocky3d_cast')
+    f = os.path.join(cd, '%s.json' % account)
+    fixed = json.load(open(f if account and os.path.exists(f) else os.path.join(cd, '_default.json'), encoding='utf-8'))
+    json.dump(fixed['cast'], open(os.path.join(p, 'cast.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    json.dump(fixed.get('giant', {}), open(os.path.join(p, 'giant.json'), 'w'), indent=1)
     s = open(os.path.join(ex, 'make_story.py')).read().replace('"audio/toy-giant.wav"', 'None')
+    s = s.replace('A("me"', 'A("hero"').replace('A("lady"', 'A("mom"')   # the example's actors -> the fixed cast
+    s = s.replace('    return {"type": "giant", "pos": pos, "y": y, "scale": scale, "yaw": yaw, "keys": keys}',
+                  '    return {**json.load(open(os.path.join(HERE, "giant.json"))), "type": "giant", "pos": pos, "y": y, "scale": scale, "yaw": yaw, "keys": keys}')
     open(os.path.join(p, 'make_story_example.py'), 'w').write(s)
+    print('\nfixed cast (%s): %s; protagonist "hero"%s = %s. The hero is in every video, in uniform (the visual hook); '
+          'never name a real store or chain.' % (os.path.basename(f) if account and os.path.exists(f) else '_default.json',
+                                                ', '.join(fixed['cast']), ' (%s)' % fixed['hero_name'] if fixed.get('hero_name') else '',
+                                                fixed.get('uniform')))
 
 
 def blocky3d_final(d, m, keep=None):
@@ -343,6 +353,8 @@ def blocky3d_final(d, m, keep=None):
     want = int(round(m['duration'] * 30)) + 1
     have = sum(s['frames'] for s in shots)
     shots[-1]['frames'] += want - have   # the picture ends with the voice track (mix + mux use -shortest)
+    for sh in shots:   # motion blur renders each frame several times: ~2x slower on the CPU. Off unless a shot asks
+        sh.setdefault('motionBlur', 'off')
     if shots[-1]['frames'] < 10:
         sys.exit('the last shot would be %d frames: start it earlier' % shots[-1]['frames'])
     f['audio'] = None
@@ -487,8 +499,17 @@ def finish(a):
         if shell:
             cmd.append('--browser-executable=' + shell)
         run(cmd, d)
+        silent = 'work/video_silent.mp4'
+        if os.path.exists(os.path.join(d, 'work', 'overlay.json')) and os.path.exists(os.path.join(d, 'tools', 'overlay.py')):
+            shutil.rmtree(os.path.join(d, 'frames'), ignore_errors=True)
+            os.makedirs(os.path.join(d, 'frames'))
+            run(['ffmpeg', '-y', '-loglevel', 'error', '-i', silent, '-q:v', '2', '-start_number', '0', 'frames/f%04d.jpg'], d)
+            run([sys.executable, 'tools/overlay.py'], d)
+            run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '30', '-i', 'frames_ov/f%04d.jpg', '-c:v', 'libx264',
+                 '-crf', '16', '-pix_fmt', 'yuv420p', 'work/video_overlay.mp4'], d)
+            silent = 'work/video_overlay.mp4'
         mix = sound(d)
-        run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'work/video_silent.mp4', '-i', mix, '-map', '0:v',
+        run(['ffmpeg', '-y', '-loglevel', 'error', '-i', silent, '-i', mix, '-map', '0:v',
              '-map', '1:a', '-c:v', 'libx264', '-profile:v', 'high', '-crf', '20', '-preset', 'medium',
              '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', mp4], d)
         print('->', mp4)

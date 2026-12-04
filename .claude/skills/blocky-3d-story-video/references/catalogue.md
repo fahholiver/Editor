@@ -18,10 +18,11 @@ Keys are lowercase names you choose; shots refer to them.
 
 | Part | Options |
 |---|---|
-| `hair.style` | `sidePart`, `bob`, `long`, `ponytail`, `tufts`, `bun`, `curly`, `spikyTop`, `bald`, `beanie`, `rainHat` (a domed hat with a wide brim) (`color` is the hair or hat colour) |
+| `hair.style` | `sidePart`, `bob`, `long`, `ponytail`, `tufts`, `bun`, `curly`, `spikyTop`, `bald`, `beanie`, `rainHat` (a domed hat with a wide brim), `cap` (work cap with a flat bill) (`color` is the hair or hat colour) |
 | `torso.kind` | `plain` {color} · `stripes` {color, color2, bands} · `plaid` {color, color2} · `varsity` {color, strip, trim}: an open jacket over a shirt, `strip` is the shirt colour · `coat` {color, trim}: a buttoned, belted coat with collar and pockets, `trim` = buttons and buckle |
 | `sleeves` | `color`; `length` 0 to 1 (0.4 = short sleeves, rest is skin); `cuff` = a striped cuff colour. Omit for sleeves matching the torso |
 | `legs` | `color`; `length` below 1 = shorts; `shoes` |
+| `extras` | list of `{ kind, color, color2 }`: `glasses` (round frames), `headphones` (color2 = cups), `scarf` (color2 = tail), `backpack` (color2 = straps), `apron` (bib apron, color2 = pocket and ties), `badge` (name badge on the left chest, color2 = its stripe). No text or logos on them |
 
 Design notes: avatars are flat-coloured and matte, with no hands, neck, elbows or knees. Identity comes from outfit colour and hair shape, because the faces are too simple to tell people apart. Give the main character a colour nobody else wears, and check it against both the day and night looks (warm night light turns yellow to orange).
 
@@ -132,7 +133,7 @@ All positions are in studs.
 | any effect | `"follow": <index of an actor in the shot>`, `"lag": frames`: the effect travels with that actor, trailing by `lag` frames (a cloud over a walker: lag 6 to 8) |
 | `props` | `items`: list of `{ shape: "box" or "cyl", pos (centre), size [w, h, d] or [radius, height], color, rotX, rotY, rotZ, glow }` | plain matte blocks for things the sets lack: a well, a boat, a cart, a dish on a table, something held out. They read as toys; keep them small in frame or in the background |
 | `water` | `pos`, `size` [w, length], `deep`, `light`, `line`, `lineAmount`, `foam`, `glint`, `glintGain` | a flat water surface with drifting ripple lines. Day defaults are milky turquoise; night: `"deep": "#0f4a34", "light": "#2f8a58", "line": "#9fe0b8", "lineAmount": 0.38` |
-| `giant` | `pos` [x, z], `y` (same shift as the set), `scale` (5 = about 106 studs tall), `yaw`, `keys`: `[{ f, lean, head: [yaw, pitch, roll], jaw 0..1, eyes 0..1 (1 open, 0.4 squint), armL / armR: [pitch, spread], glow, dx, dy, dz }]` (smoothstep between keys; `"ease": "snap"` for a bite) | a shaggy black block creature with glowing eyes and a mouth full of light. `lean` tips it forward from the hips; give the head a positive pitch about equal to the lean to keep the face toward the camera. With scale 5 at z = -50, lean 0.95 and dy 12 put the mouth on the roof of an 11-floor tower |
+| `giant` | `pos` [x, z], `y` (same shift as the set), `scale` (5 = about 106 studs tall), `yaw`, `keys`: `[{ f, lean, head: [yaw, pitch, roll], jaw 0..1, eyes 0..1 (1 open, 0.4 squint), armL / armR: [pitch, spread], glow, dx, dy, dz }]` (smoothstep between keys; `"ease": "snap"` for a bite); colours `fur`, `fur2`, `fur3` (base and two strand shades), `eyes`, `mouth` (inside glow and its light), `horns` | a shaggy black block creature with glowing eyes and a mouth full of light. `lean` tips it forward from the hips; give the head a positive pitch about equal to the lean to keep the face toward the camera. With scale 5 at z = -50, lean 0.95 and dy 12 put the mouth on the roof of an 11-floor tower |
 | `tower` | `pos` [x, z], `y`, `floors` (12), `lit`, `keys`: `[{ f, floors, bitten 0..4 }]`, `debrisAt` (local frame), `debrisFrom` [x, y, z] | a 19-stud-wide block of flats, 6.4 studs a floor. A fractional `floors` grows the top floor back with an overshoot; `bitten` removes quarters of the top floor (back-left first) and debris falls from `debrisFrom` |
 
 ## 7. Sound

@@ -1,5 +1,9 @@
 # Format: interactive_series — "Partie N", the viewer chooses (comment A or B)
 
+> **Engine from 2026-12-04: `blocky3d`, 9:16** (owner): the account's fixed cast and protagonist in a supermarket
+> uniform (`daily/studio/blocky3d_cast/<account>.json`, rules in `daily/studio/README.md` "blocky3d"). Where this file
+> names another engine, frame or set, keep the mood and colours and build it with blocky3d.
+
 Reference: owner's video of 2026-11-08 (school bus "Part 2": head count, driver vs Mum, tuba case). A serial in
 2–4 parts on consecutive days; each part ends with a binary choice the viewer answers in the comments.
 
