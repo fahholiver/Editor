@@ -99,6 +99,11 @@ No video is made from a script the lab has not approved: `bootstrap.py` / `studi
 - Every story is brand new: never reuse or translate a story, twist or ending (check the log). Accounts that
   share a language get completely different stories.
 
+**Every video (owner 2026-12-05): follow `my-notes/what-works.md`**: the 4-beat story formula, the writing rules and
+the full review of the preview and frame sheets before `finish` (spacing, walks, limbs, poses, background, framing,
+light, clipping, pop-ins, centred text, continuity, picture = narration). Fix what you find; never pass a shot just
+because it rendered.
+
 ## 3. Video per account (by `engine` from plan.py)
 **motion** (default):
 ```bash

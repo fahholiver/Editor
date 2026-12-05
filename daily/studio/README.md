@@ -127,7 +127,8 @@ the fixed cast's keys, and `giant.json` (the account's giant colours, merged int
 - Traps: actors stand at y = 0 only, so roof scenes move the town, tower and giant down with `ROOF(floors)`; a camera
   below ~25 studs farther than ~105 studs from the town centre is inside the buildings; the giant is ~106 studs tall
   at scale 5, so close-ups need the camera 25+ studs from its head; every effect is a pure function of the frame.
-- Check `work/sheet.jpg` from `stills` (one frame per second you ask for, captions included) before `finish`.
+- Check `work/sheet.jpg` from `stills` before `finish`: ask for the start, middle and end of every shot and run the
+  full review in `my-notes/what-works.md` (fix, then stills again).
 
 ### vox: what to write
 Follow `skills/vox.md` steps 3–5. `setup` already copied the example to `src/story/` and registered it as
