@@ -8,7 +8,7 @@
 - every time is London time (Europe/London); the repost accounts post the same video at the same time
 - Conta repostagem: comma-separated Buffer channel names (TikTok, Instagram, YouTube)
 - País-Língua: anything naming the country or language (UK / Inglês / en-GB, Alemanha / DE, França / FR ...)
-- Modelo-skill: story format (formats/*.md) and/or engine (motion, vintage, vox, cartoon) and/or Motion
+- Modelo-skill: story format (formats/*.md) and/or engine (motion, vintage, vox, cartoon, blocky) and/or Motion
   visual style (styles/*.py), separated by / or + (e.g. "parable/vintage")
 - Gerar = s: a new story every day (daily-shorts skill); n: the ready-made videos from the Drive queue
   (queue_post.py), one different file per account
@@ -42,9 +42,10 @@ import gdrive  # noqa: E402
 SHEET_ID = os.environ.get('ACCOUNTS_SHEET_ID', '152_rw1qpLMHeCPw2R48N66MjDgBBHZlKilqIOJx4XKQ')
 CACHE = 'accounts_sheet.csv'
 TZ = 'Europe/London'
-ENGINES = ('motion', 'vintage', 'vox', 'cartoon')
+ENGINES = ('motion', 'vintage', 'vox', 'cartoon', 'blocky')
 ENGINE_LOOK = {'vintage': {'aspect': '1:1', 'music_bed': False}, 'vox': {'aspect': '1:1', 'music_bed': False},
-               'motion': {'aspect': '9:16', 'music_bed': True}, 'cartoon': {'aspect': '9:16', 'music_bed': True}}
+               'motion': {'aspect': '9:16', 'music_bed': True}, 'cartoon': {'aspect': '9:16', 'music_bed': True},
+               'blocky': {'aspect': '9:16', 'music_bed': True}}
 # words that name a language/country -> locales/<code>.md
 LANG_WORDS = {
     'en-GB': ('en', 'en-gb', 'uk', 'gb', 'ingles', 'english', 'inglaterra', 'reino unido', 'britain', 'england'),

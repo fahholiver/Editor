@@ -19,7 +19,7 @@ Uma linha por conta, todas as horas em horário de Londres:
 - **Conta repostagem**: nomes dos canais no Buffer separados por vírgula; postam o mesmo vídeo no mesmo horário.
 - **País-Língua**: UK/Inglês, Alemanha/Alemão, França/Francês (ou en-GB, de-DE, fr-FR).
 - **Modelo-skill**: formato (`confession`, `rule_horror`, `interactive_series`, `survival_guide`, `parable`,
-  `curiosity`) e/ou engine (`motion`, `vintage`, `vox`, `cartoon`) e/ou estilo (`pixel_arcade`), separados por `/`:
+  `curiosity`) e/ou engine (`motion`, `vintage`, `vox`, `cartoon`, `blocky`) e/ou estilo (`pixel_arcade`), separados por `/`:
   ex. `parable/vintage`.
 - Lida com o seu login do Google (`GDRIVE_FULL_REFRESH_TOKEN`); cada leitura fica salva em Drive
   `_state/accounts_sheet.csv` e é usada se o Google falhar. Planilha vazia/cabeçalho errado → `accounts.json` como antes.
@@ -45,7 +45,7 @@ comentários, loop, emoção, visual; análise feita pelo Claude + checagens med
 - **Conta / horário / formato / repostagem / gerar**: a planilha (acima).
 - **Voz / tamanho por conta**: `accounts.json` (conta nova sem entrada usa `_languages`); formatos em `formats/`,
   países em `locales/`.
-- **Visual**: `engine` = `motion` | `vintage` | `vox` | `cartoon` (`studio/README.md`); `visual_style` para o Motion.
+- **Visual**: `engine` = `motion` | `vintage` | `vox` | `cartoon` | `blocky` (`studio/README.md`); `visual_style` para o Motion.
 - **Ideias**: documento do Drive "IDEIAS — escreva aqui" (`conta: ideia`, uma por linha) e "IDEIAS VISUAIS" (imagens).
 - **Inspiração**: mande o vídeo no chat dizendo para qual conta; vira uma ficha em `_state/inspiration.md`.
 - **Música**: composta por cena (`score.json`), baixa sob a voz; a trilha do canal vem do Drive.
