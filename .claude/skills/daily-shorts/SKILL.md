@@ -36,6 +36,7 @@ python3 daily/engine.py fetch /home/user/motion > /tmp/log_fetch.txt 2>&1; tail 
 for f in stories.jsonl insights.md inspiration.md; do python3 daily/gdrive.py get-state $f /tmp/$f; done
 python3 daily/gdrive.py visual-ideas /tmp/visual > /tmp/visual.txt
 python3 daily/gdrive.py ideas > /tmp/ideas.txt
+grep -v "^#" daily/owner_ideas.txt >> /tmp/ideas.txt          # owner's ideas saved in the repo (same format)
 python3 daily/gdrive.py cleanup-links                      # remove earlier days' public links
 python3 daily/report.py > /tmp/report.md; python3 daily/metrics.py /tmp/stories.jsonl > /tmp/metrics.md
 python3 daily/plan.py /tmp/stories.jsonl                   # today's accounts from the sheet (+ engine, format, reposts) + what each already used
