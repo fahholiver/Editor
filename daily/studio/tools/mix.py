@@ -42,6 +42,8 @@ def speech_gain(v, duck_db, att=0.04, rel=0.45):
     return 10 ** (duck_db * g / 20), g
 
 MUSIC, DUCK, SFX = 0.063, -8.0, 0.125   # owner 2026-11-10: music and effects LOW under the voice (-24 dB, -18 dB)
+if len(sys.argv) > 5:   # optional: mix.py voice music sfx <music dB vs voice> <duck dB> (blocky3d's own track)
+    MUSIC, DUCK = 10 ** (float(sys.argv[4]) / 20), float(sys.argv[5])
 db = lambda r: 20 * np.log10(max(r, 1e-12))
 v, _ = read_wav(sys.argv[1]); m, _ = read_wav(sys.argv[2]); s, _ = read_wav(sys.argv[3])
 n = v.shape[1]; m = m[:, :n]; s = s[:, :n]

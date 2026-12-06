@@ -42,6 +42,7 @@ CARTOON_KIT = os.path.join(os.path.dirname(HERE), '.claude', 'skills', 'cartoon-
 SHARED = ['tts.py', 'words.py', 'captions.py', 'srt.py', 'thumbnail.mjs', 'sheet.py', 'align.py', 'paper.py',
           'textures.py']
 AUDIO = ['dsp.py', 'instruments.py', 'mix.py', 'score.py']
+B3D_MUSIC_DB, B3D_DUCK_DB = -20, -6   # blocky3d track (assets/blocky3d_music.mp3): -20 dB vs the voice in pauses, -26 dB under speech
 BED_SHARE = 0.6   # background track's share of the music stem (the cue music in audio.py is the rest)
 
 AUDIO_RUNNER = '''# Music + SFX stems for this video, from the scene-by-scene score in ../work/score.json (see score.py for the
@@ -253,7 +254,9 @@ def setup(a):
 
     # 3. the channel's background track (same one the Motion videos use), 48 kHz stereo
     bed = sorted(glob.glob(os.path.join(HERE, 'assets', 'background_music.*')))
-    if c.get('music_bed') is False or doc:   # this account has its own sound: only the cue music from audio.py
+    if engine == 'blocky3d':   # owner 2026-12-06: every blocky3d video has the same track, under the voice
+        bed = [os.path.join(HERE, 'assets', 'blocky3d_music.mp3')]
+    elif c.get('music_bed') is False or doc:   # this account has its own sound: only the cue music from audio.py
         bed = ['-']
     elif not bed:
         try:
@@ -437,6 +440,7 @@ def sound(d):
     ad = os.path.join(d, 'audio')
     run([sys.executable, 'audio.py'], ad)
     bed = os.path.join(ad, 'music_bed.wav')
+    own = False
     if os.path.exists(bed):
         sys.path.insert(0, ad)
         import numpy as np
@@ -451,14 +455,18 @@ def sound(d):
         b = b * fade
         rms = lambda x: float(np.sqrt((x ** 2).mean())) + 1e-9  # noqa: E731
         cue = rms(mus)
-        if cue > 1e-4:   # cues + bed at BED_SHARE of the music level; mix.py then sets the whole stem
+        own = json.load(open(os.path.join(d, 'studio.json'))).get('engine') == 'blocky3d'
+        if own:   # blocky3d: the owner's track IS the music (no composed cues on top); mix.py keeps it low
+            mus = b
+        elif cue > 1e-4:   # cues + bed at BED_SHARE of the music level; mix.py then sets the whole stem
             mus = mus * (1 - BED_SHARE) + b * (BED_SHARE * cue / rms(b))
         else:
             mus = b
         os.replace(os.path.join(ad, 'music.wav'), os.path.join(ad, 'music_cues.wav'))
         write_wav(os.path.join(ad, 'music.wav'), mus)
         print('background track mixed into the music stem')
-    run([sys.executable, 'mix.py', 'voice48.wav', 'music.wav', 'sfx.wav'], ad)
+    lv = [] if not os.path.exists(bed) or not own else [str(B3D_MUSIC_DB), str(B3D_DUCK_DB)]
+    run([sys.executable, 'mix.py', 'voice48.wav', 'music.wav', 'sfx.wav'] + lv, ad)
     return os.path.join(ad, 'mix.wav')
 
 
