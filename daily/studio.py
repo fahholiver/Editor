@@ -233,14 +233,17 @@ def setup(a):
     tts = os.path.join(d, 'work', 'tts')
     dur, sr, words = voiceover.build(a.story, tts, provider, voice, edge_voice)
     wav = os.path.join(tts, 'narration.wav')
-    sp = a.speed or float(c.get('speech_speed') or 1)   # fast speech (owner 2026-12-04: 1.5x to 1.8x)
-    if abs(sp - 1) > 0.01 and not doc:
+    sp = a.speed or float(c.get('speech_speed') or 1)   # fast speech (owner 2026-12-06: 1.3x on every account)
+    pr = 2 ** (float(c.get('voice_pitch') or 0) / 12)    # pitched-up voice: voice_pitch semitones (owner 2026-12-06: +2)
+    if (abs(sp - 1) > 0.01 or abs(pr - 1) > 0.001) and not doc:
         slow = wav.replace('.wav', '_1x.wav')
         os.replace(wav, slow)
-        subprocess.check_call(['ffmpeg', '-y', '-loglevel', 'error', '-i', slow, '-af', 'atempo=%.3f' % sp, wav])
+        rate = wav_rate(slow)   # asetrate raises pitch AND speed by pr; atempo then makes the net speed sp
+        subprocess.check_call(['ffmpeg', '-y', '-loglevel', 'error', '-i', slow, '-af',
+                               'asetrate=%d,aresample=%d,atempo=%.4f' % (round(rate * pr), rate, sp / pr), wav])
         words = [(w, s / sp, e / sp) for w, s, e in words]
         dur = wav_len(wav)
-        print('fast speech: voice x%.2f -> %.2f s' % (sp, dur))
+        print('voice: speed x%.2f, pitch %+g semitones -> %.2f s' % (sp, float(c.get('voice_pitch') or 0), dur))
     ff = ['ffmpeg', '-y', '-loglevel', 'error', '-i', wav]
     subprocess.check_call(ff + ['-c:a', 'libmp3lame', '-b:a', '192k', os.path.join(d, 'voice.mp3')])
     subprocess.check_call(ff + ['-ar', '48000', '-ac', '2', os.path.join(d, 'audio', 'voice48.wav')])
@@ -427,6 +430,12 @@ def stills(a):
             os.environ['REMOTION_BROWSER'] = shell
         run(['node', 'qa.mjs', 'Story', out] + a.secs, d)
     sheet(d, out, os.path.join(d, 'work', 'sheet.jpg'))
+
+
+def wav_rate(p):
+    import wave
+    with wave.open(p) as w:
+        return w.getframerate()
 
 
 def wav_len(p):
