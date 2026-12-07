@@ -1,0 +1,203 @@
+{
+ "_comment": "Fixed cast of anna.20263 for the blocky3d engine (owner 2026-12-04). \"hero\" = the account's protagonist, a supermarket worker: the uniform is the visual hook. Never name a real store or chain, no logos, no real store signs. Supporting cast is shared by all accounts.",
+ "hero_name": null,
+ "country": "DE",
+ "uniform": "royal-blue polo with yellow cuffs, blue work cap, yellow badge with a red stripe",
+ "cast": {
+  "hero": {
+   "skin": "#e8b896",
+   "hair": {
+    "style": "cap",
+    "color": "#1a4fa0"
+   },
+   "outfit": {
+    "torso": {
+     "kind": "plain",
+     "color": "#1a4fa0"
+    },
+    "sleeves": {
+     "color": "#1a4fa0",
+     "cuff": "#f6d23a"
+    },
+    "legs": {
+     "color": "#23283d",
+     "shoes": "#141414"
+    }
+   },
+   "extras": [
+    {
+     "kind": "badge",
+     "color": "#f6d23a",
+     "color2": "#d8303a"
+    }
+   ]
+  },
+  "sis": {
+   "skin": "#d9a27a",
+   "hair": {
+    "style": "bun",
+    "color": "#1b4f5c"
+   },
+   "outfit": {
+    "torso": {
+     "kind": "stripes",
+     "color": "#f6e8a8",
+     "color2": "#e8606e",
+     "bands": 5
+    },
+    "sleeves": {
+     "color": "#f6e8a8",
+     "length": 0.4
+    },
+    "legs": {
+     "color": "#5a7ad8",
+     "length": 0.6,
+     "shoes": "#e8606e"
+    }
+   }
+  },
+  "mom": {
+   "skin": "#d9a27a",
+   "hair": {
+    "style": "long",
+    "color": "#3a2418"
+   },
+   "outfit": {
+    "torso": {
+     "kind": "coat",
+     "color": "#3f8a5a",
+     "trim": "#e8c060"
+    },
+    "sleeves": {
+     "color": "#3f8a5a"
+    },
+    "legs": {
+     "color": "#2b2a33",
+     "shoes": "#141414"
+    }
+   }
+  },
+  "dad": {
+   "skin": "#b98562",
+   "hair": {
+    "style": "sidePart",
+    "color": "#1a1412"
+   },
+   "outfit": {
+    "torso": {
+     "kind": "plaid",
+     "color": "#3a6ab8",
+     "color2": "#23407a"
+    },
+    "sleeves": {
+     "color": "#3a6ab8"
+    },
+    "legs": {
+     "color": "#5a4a3a",
+     "shoes": "#1c1a1a"
+    }
+   }
+  },
+  "friend": {
+   "skin": "#7a4b2f",
+   "hair": {
+    "style": "curly",
+    "color": "#1c1412"
+   },
+   "outfit": {
+    "torso": {
+     "kind": "plain",
+     "color": "#9a4ad8"
+    },
+    "sleeves": {
+     "color": "#9a4ad8",
+     "cuff": "#f2efe6"
+    },
+    "legs": {
+     "color": "#3a3440",
+     "shoes": "#f2f0ee"
+    }
+   },
+   "extras": [
+    {
+     "kind": "glasses",
+     "color": "#1c1c24"
+    }
+   ]
+  },
+  "grandpa": {
+   "skin": "#e0b090",
+   "hair": {
+    "style": "tufts",
+    "color": "#e6e2da"
+   },
+   "outfit": {
+    "torso": {
+     "kind": "coat",
+     "color": "#8a5a3a",
+     "trim": "#e8b83a"
+    },
+    "sleeves": {
+     "color": "#8a5a3a"
+    },
+    "legs": {
+     "color": "#4a4440",
+     "shoes": "#1c1a1a"
+    }
+   },
+   "extras": [
+    {
+     "kind": "glasses",
+     "color": "#c8a040"
+    },
+    {
+     "kind": "scarf",
+     "color": "#c83a3a",
+     "color2": "#a82a2a"
+    }
+   ]
+  },
+  "mayor": {
+   "skin": "#f0c8a0",
+   "hair": {
+    "style": "bald",
+    "color": "#000000"
+   },
+   "outfit": {
+    "torso": {
+     "kind": "coat",
+     "color": "#5a2a6a",
+     "trim": "#f2c230"
+    },
+    "sleeves": {
+     "color": "#5a2a6a"
+    },
+    "legs": {
+     "color": "#2b2726",
+     "shoes": "#141414"
+    }
+   }
+  },
+  "neighbor": {
+   "skin": "#c98e62",
+   "hair": {
+    "style": "beanie",
+    "color": "#f2c230"
+   },
+   "outfit": {
+    "torso": {
+     "kind": "plain",
+     "color": "#6a7480"
+    },
+    "sleeves": {
+     "color": "#6a7480"
+    },
+    "legs": {
+     "color": "#2b3a67",
+     "shoes": "#141826"
+    }
+   }
+  }
+ },
+ "giant": {}
+}

@@ -1,5 +1,9 @@
 # Format: confession — "I" narrator, one strange night told in first person (the mall-mannequins style)
 
+> **Engine from 2026-12-04: `blocky3d`, 9:16** (owner): the account's fixed cast and protagonist in a supermarket
+> uniform (`daily/studio/blocky3d_cast/<account>.json`, rules in `daily/studio/README.md` "blocky3d"). Where this file
+> names another engine, frame or set, keep the mood and colours and build it with blocky3d.
+
 Follow the 5-step formula in `STORY_BRIEF.md`. Model: *"I got locked in the mall overnight. The mannequins move
 when the lights go out. And the lights go out when you stop moving."* It is fiction: do not claim it really
 happened, no real names, places or dates.

@@ -31,10 +31,12 @@ posts on the same channel at its own time. Every slot is its own brand-new story
 ```bash
 cd /home/user && git clone -q --depth 1 -b claude/buffer-tiktok-video-generation-lrudue https://github.com/fahholiver/Editor Editor
 cd /home/user/Editor && pip install -q -r daily/requirements.txt > /tmp/log_pip.txt 2>&1; tail -n 2 /tmp/log_pip.txt
+(apt-get install -y -q libegl1 > /tmp/log_apt.txt 2>&1 || (apt-get update -q > /dev/null 2>&1 && apt-get install -y -q libegl1 > /tmp/log_apt.txt 2>&1))   # skia (finance engine)
 python3 daily/engine.py fetch /home/user/motion > /tmp/log_fetch.txt 2>&1; tail -n 2 /tmp/log_fetch.txt   # Motion engine from Drive
 for f in stories.jsonl insights.md inspiration.md; do python3 daily/gdrive.py get-state $f /tmp/$f; done
 python3 daily/gdrive.py visual-ideas /tmp/visual > /tmp/visual.txt
 python3 daily/gdrive.py ideas > /tmp/ideas.txt
+grep -v "^#" daily/owner_ideas.txt >> /tmp/ideas.txt          # owner's ideas saved in the repo (same format)
 python3 daily/gdrive.py cleanup-links                      # remove earlier days' public links
 python3 daily/report.py > /tmp/report.md; python3 daily/metrics.py /tmp/stories.jsonl > /tmp/metrics.md
 python3 daily/plan.py /tmp/stories.jsonl                   # today's accounts from the sheet (+ engine, format, reposts) + what each already used
@@ -51,6 +53,12 @@ owner's reference videos; short on purpose — never fetch `inspiration_archive.
 ## 1. Viral lab: research → patterns → 3 scripts → evaluate → improve → approve (owner 2026-11-23)
 No video is made from a script the lab has not approved: `bootstrap.py` / `studio.py setup --account` stop with
 `VIRAL GATE` otherwise. For EACH account of today (use the plan.py key, e.g. `mandraketoons-2`):
+0. **Script bank first (saves tokens, owner 2026-11-23):**
+   `python3 daily/viral_lab.py bank-take --account <acc> --out /home/user/motion/_story_<acc>.txt`
+   — a spare script from the last 3 days that already passed (same account + format). If it prints one: run
+   `evaluate` on it with `--judge /tmp/viral/<acc>.bank_judge.json` (its stored rubric, do not re-judge), then
+   `approve`, write only title/slug/caption and go to the video. Exit 1 ("no spare") → full cycle below.
+   Check the story log first: a spare whose premise was posted since on another account is skipped (full cycle).
 1. **Research** (before writing): `python3 daily/viral_lab.py research --account <acc> > /tmp/log_viral_<acc>.txt 2>&1; tail -n 40 /tmp/log_viral_<acc>.txt`
    — TikTok videos of the last 24 h in the account's niche (format + language keywords, `daily/viral/niches.json`),
    scored by views/hour + engagement; hashtags, recurring words/phrases, typical length, top captions.
@@ -68,12 +76,16 @@ No video is made from a script the lab has not approved: `bootstrap.py` / `studi
    (YOU are the only judge - owner 2026-11-23, no Gemini/other model; every 9-10 needs a concrete reason in `why`;
    measured checks are 25 %).
 5. **Improve** the best one on its lowest criteria + the printed notes (`> …` lines), save as a new file
-   (`_cand_<acc>_4.txt`…), score it again (fresh rubric, honest). Up to 3 rounds; still below the bar → 3 new
+   (`_cand_<acc>_4.txt`…), score it again (fresh rubric, honest). Up to 5 rounds; still below the bar → 3 new
    scripts and repeat once. Still below after that → skip the account today and report it (never post a script
    below the bar).
 6. **Approve**: `cp <best> /home/user/motion/_story_<acc>.txt && python3 daily/viral_lab.py approve --account <acc> /home/user/motion/_story_<acc>.txt`
-   (bar = `viral_threshold` of the account, default 80; a hard fail — wrong length, no final question, repeated
-   hook — always blocks). Any edit after approval needs evaluate + approve again.
+   **Bar (owner 2026-11-23, every video): final ≥ 80/100 AND hook ≥ 9/10.** A 9 hook works for a viewer who has
+   never seen the account (series parts too: open on the threat, recap the earlier choice in ≤ 4 words). A hard
+   fail — wrong length, no final question, repeated hook, hook < 9 — always blocks. Any edit after approval needs
+   evaluate + approve again. Never inflate a score to reach the bar: improve the script.
+   The other candidates that also passed (hook ≥ 9, ≥ 80) are not wasted: `viral_lab.py sync` at the end saves
+   them to the script bank for the next days (not for interactive_series).
 
 ## 2. Stories — rules for every script of step 1
 - **Owner's ideas first:** a line of `/tmp/ideas.txt` (`<account|todas>: <idea>`) not yet in any `idea` field of
@@ -88,6 +100,11 @@ No video is made from a script the lab has not approved: `bootstrap.py` / `studi
 - Every story is brand new: never reuse or translate a story, twist or ending (check the log). Accounts that
   share a language get completely different stories.
 
+**Every video (owner 2026-12-05): follow `my-notes/what-works.md`**: the 4-beat story formula, the writing rules and
+the full review of the preview and frame sheets before `finish` (spacing, walks, limbs, poses, background, framing,
+light, clipping, pop-ins, centred text, continuity, picture = narration). Fix what you find; never pass a shot just
+because it rendered.
+
 ## 3. Video per account (by `engine` from plan.py)
 **motion** (default):
 ```bash
@@ -101,14 +118,30 @@ QC per Motion's CLAUDE.md (clean decode, black/freeze, opening cuts, one 1 fps s
 Format `mindset_explainer` (style `spotlight_line`): follow its format file's "Engine and overrides" — black
 stage + spotlight + white figure in every shot, glides instead of the horror opening cuts, `score.json` music.
 
-**vintage / vox / cartoon** (`daily/studio/README.md`, its "what to write" section for the engine):
+**vintage / vox / cartoon / blocky / blocky3d** (`daily/studio/README.md`, its "what to write" section for the engine):
 ```bash
 cd /home/user/motion && python3 /home/user/Editor/daily/studio.py setup . <slug> "<Title>" _story_<account>.txt --account <account>
 python3 /home/user/Editor/daily/studio.py stills <slug> 1.5 4 9 ...      # -> <slug>/work/sheet.jpg
 python3 /home/user/Editor/daily/studio.py finish <slug> [--workers 3]     # -> output/<slug>_1080x1920.mp4 (+ QC sheet)
 ```
+**finance / orbit / engfail** = the owner's documentary skills (2026-11-28), chosen by the sheet's Modelo-skill
+`finance_doc` (English + German; **UK stories only** — British companies/brands, £, UK sources, see its format file), `space_killer` (French), `engineering_failure` (installed, no account yet); plan.py forces the engine, the
+narrator (ElevenLabs premade voice per language) and 60–90 s. Same `studio.py setup / stills / finish` (see
+`daily/docstudio.py`); read the format file and the skill's own references, then write the project file setup names
+(`episode.py` / `build_scene.py` / `shots.py`). Facts must be real and checked with a web search (sources.md).
+Each skill makes its own score under the voice (no score.json). The skills' "ask the user" steps (topic, length,
+voice, preview approval) do NOT apply in the daily run: decide yourself. Finance renders ≈ 10 min, Orbit ≈ 10 min.
+**pdfilm** = format `redemption_drama` (2026-12-01, no account yet): real public-domain film footage, no drawing
+(`daily/pdfilm.py`). Read `daily/formats/redemption_drama.md`: pick + `pdfilm.py get` the film FIRST, cast its faces,
+then write the story; after `studio.py setup` write `<slug>/edit.json` + `work/score.json`, `pdfilm.py check <slug>`,
+then `studio.py stills / finish` as usual (render ≈ 2 min).
 `cartoon` (user890997140) = `.claude/skills/cartoon-audio-short` (steps 4.2–4.6), no captions, series overlays
-from `work/overlay.json`. vintage and cartoon render for 45–90 min: set them up first and run `finish` in the
+from `work/overlay.json`. `blocky` = 3D block figures + toy town (`daily/studio/README.md` "blocky"), one-word
+captions, ≈ 5 min render. `blocky3d` = the skill `blocky-3d-story-video` (`daily/studio/README.md` "blocky3d":
+write `<slug>/projects/story/make_story.py` from the example), ≈ 0.7 s/frame: run `finish --workers 3` in the background.
+Since 2026-12-04 ALL five accounts use blocky3d, each with its fixed cast and protagonist in a supermarket uniform
+(`daily/studio/blocky3d_cast/`; Mandraketoon on mandraketoons): never name a store. Five renders ≈ 2 h: set up and
+start them one after another, each `finish` in the background, and publish each as soon as it is done. vintage and cartoon render for 45–90 min: set them up first and run `finish` in the
 background while making the other accounts.
 
 ## 4. Music and sound (owner 2026-11-10: composed per scene, LOW under the voice)

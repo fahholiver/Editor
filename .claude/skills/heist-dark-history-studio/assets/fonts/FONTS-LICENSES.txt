@@ -1,0 +1,4 @@
+Fonts are free to use and redistribute:
+Bebas Neue, Oswald, Playfair Display, IBM Plex Mono, Stardos Stencil, Courier Prime, Kalam, Caveat Brush, Patrick Hand, Permanent Marker: SIL Open Font License 1.1
+Special Elite: Apache License 2.0
+All from Google Fonts (fonts.google.com).

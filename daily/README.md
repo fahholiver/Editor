@@ -19,7 +19,9 @@ Uma linha por conta, todas as horas em horário de Londres:
 - **Conta repostagem**: nomes dos canais no Buffer separados por vírgula; postam o mesmo vídeo no mesmo horário.
 - **País-Língua**: UK/Inglês, Alemanha/Alemão, França/Francês (ou en-GB, de-DE, fr-FR).
 - **Modelo-skill**: formato (`confession`, `rule_horror`, `interactive_series`, `survival_guide`, `parable`,
-  `curiosity`) e/ou engine (`motion`, `vintage`, `vox`, `cartoon`) e/ou estilo (`pixel_arcade`), separados por `/`:
+  `curiosity`, e as skills documentário `finance_doc` / `space_killer` / `engineering_failure`, e `redemption_drama`
+  = filme real de domínio público, sem desenho) e/ou engine
+  (`motion`, `vintage`, `vox`, `cartoon`, `finance`, `orbit`, `engfail`, `pdfilm`, `blocky`, `blocky3d`) e/ou estilo (`pixel_arcade`), separados por `/`:
   ex. `parable/vintage`.
 - Lida com o seu login do Google (`GDRIVE_FULL_REFRESH_TOKEN`); cada leitura fica salva em Drive
   `_state/accounts_sheet.csv` e é usada se o Google falhar. Planilha vazia/cabeçalho errado → `accounts.json` como antes.
@@ -31,10 +33,13 @@ Ciclo por conta: **pesquisar** vídeos virais das últimas 24 h no nicho da cont
 formato + idioma em `viral/niches.json`) → **padrões** (hashtags, temas, ganchos, duração, velocidade de views) →
 **3 roteiros originais** → **avaliar** (rubrica de 9 critérios: gancho, retenção, payoff, trend, originalidade,
 comentários, loop, emoção, visual; análise feita pelo Claude + checagens medidas) → **melhorar** →
-**selecionar** o melhor. Só um roteiro **aprovado** (nota ≥ `viral_threshold`, padrão 80) vira vídeo: o
+**selecionar** o melhor. Só um roteiro **aprovado** vira vídeo — **nota final ≥ 80/100 e gancho ≥ 9/10 em todo vídeo** (regra do dono, 2026-11-23): o
 `bootstrap.py`/`studio.py` recusam o resto. A nota vai para o log e o `metrics.py` compara com as views reais.
 - Por conta em `accounts.json` (opcional): `niche_keywords` (palavras extras), `viral_min_plays` (padrão 100000),
-  `viral_threshold` (padrão 80).
+  `viral_threshold` (só pode subir acima de 80).
+- **Banco de roteiros** (economia de tokens): os outros roteiros do dia que também passaram (gancho ≥ 9, nota ≥ 80)
+  ficam em Drive `_state/script_bank.jsonl`; nos próximos 3 dias a conta usa um deles (`bank-take`) em vez de
+  pesquisar, escrever e avaliar de novo. Partes de série interativa não entram no banco.
 - Chaves do Apify (rotativas): variável `APIFY_TOKENS` com várias chaves separadas por vírgula; usa a 1ª com crédito e,
   quando acaba (limite do mês / 402 / 403), passa para a próxima — igual às chaves da ElevenLabs. Uma só: `APIFY_TOKEN`; `APIFY_ACTOR`
   (padrão `themineworks~tiktok-search-scraper`).
@@ -45,7 +50,7 @@ comentários, loop, emoção, visual; análise feita pelo Claude + checagens med
 - **Conta / horário / formato / repostagem / gerar**: a planilha (acima).
 - **Voz / tamanho por conta**: `accounts.json` (conta nova sem entrada usa `_languages`); formatos em `formats/`,
   países em `locales/`.
-- **Visual**: `engine` = `motion` | `vintage` | `vox` | `cartoon` (`studio/README.md`); `visual_style` para o Motion.
+- **Visual**: `engine` = `motion` | `vintage` | `vox` | `cartoon` | `blocky` | `blocky3d` (`studio/README.md`); `visual_style` para o Motion.
 - **Ideias**: documento do Drive "IDEIAS — escreva aqui" (`conta: ideia`, uma por linha) e "IDEIAS VISUAIS" (imagens).
 - **Inspiração**: mande o vídeo no chat dizendo para qual conta; vira uma ficha em `_state/inspiration.md`.
 - **Música**: composta por cena (`score.json`), baixa sob a voz; a trilha do canal vem do Drive.
