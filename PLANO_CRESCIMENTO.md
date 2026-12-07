@@ -43,7 +43,9 @@ A aprovação com 80+ dá uma falsa segurança: hoje ela não filtra nada.
 - A premissa é fraca: "fui cobrado 20 libras no caixa". Não tem ameaça nem algo absurdo.
 - A legenda mostra uma palavra por vez, sem frase-gancho fixa no topo.
 
-**8. Possível limite de alcance (hipótese, precisa testar).** 15 contas com medianas quase idênticas (~600–700),
+**8. Não é o Buffer:** o dono testou postando pelo celular e também ficou em ~600 views (07/12). O gargalo é o vídeo
+(gancho e retenção). Outra possibilidade: as contas estarem com baixa confiança no país-alvo.
+**Possível limite de alcance (resta verificar no app).** 15 contas com medianas quase idênticas (~600–700),
 postando pelo Buffer, para países (Reino Unido/Alemanha/França) onde o celular que opera as contas não está.
 Os perfis paralelos com hashtags repetidas (#dearwhitepeople #lonelygirl #britishgirls) também podem marcar as contas como spam.
 
@@ -70,11 +72,16 @@ Fiz uma busca de 60 vídeos da última semana:
 - [ ] **Um nicho fixo por conta, sem trocar mais.** Proposta: mandraketoons = "In this town" em blocky3d, em inglês.
       As outras contas param ou repetem o mesmo formato traduzido só **depois** que a mandraketoons provar o formato.
 - [ ] **Parar os perfis paralelos de hashtag repetida** (#dearwhitepeople #lonelygirl…): ficam em ~600 views e podem marcar o conjunto como spam.
-- [ ] **Testar o limite de alcance:** postar 3 vídeos **direto pelo app no celular**, com um som em alta, numa conta,
+- [x] ~~Testar postando pelo celular~~: feito, também ~600 views. Resta ver no app: Ferramentas do criador → Status da conta.
+- [ ] ~~Testar o limite de alcance:~~ postar 3 vídeos **direto pelo app no celular**, com um som em alta, numa conta,
       e comparar com os do Buffer. Ver também no app: Ferramentas do criador → Status da conta (se há restrição de "Para você").
 - [ ] **Não usar #roblox se o vídeo não for feito no Roblox.** Usar #inthistown #storytime #animation #scarystory.
 
 ### Fase 1 — 14 dias: um formato, uma conta, medir retenção
+**Implementado em 07/12** (ramo do pipeline): mandraketoons no formato `in_this_town`, **30 s, 2 vídeos por dia**
+(14:00 e 19:00, horário de Londres; a 2ª linha foi adicionada na planilha), título fixo da premissa no topo, séries de 3 partes.
+Vídeos de 30 s seguram mais a retenção, mas **não contam para o Creator Rewards** (só acima de 1 min): é a fase de crescer.
+Perto de 10 mil seguidores, voltar para 65–80 s.
 Regras para cada vídeo:
 1. **Quadro 1 com ação** (porta abrindo, alguém correndo, sirene) e o título fixo "In this town, …" no topo durante o vídeo todo.
 2. **A 1ª frase falada é a regra**, em até 2 s, com no máximo 12 palavras.
