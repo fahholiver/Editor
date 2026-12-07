@@ -29,6 +29,46 @@ def part_tag(ctx, n):
     ctx.restore()
 
 
+def title_banner(ctx, text, t=None, t0=0.0):
+    """premise title pinned at the top for the whole video ("In this town, ..."): white ExtraBold, black outline,
+    wrapped to max 3 lines, shrinking if needed; sits in y ~ 150-420 so faces (middle) and captions (1300-1500) stay clear"""
+    if not text or (t is not None and t < t0):
+        return
+    ctx.save()
+    ctx.identity_matrix()
+    ctx.select_font_face('Inter ExtraBold', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    size = 70
+    while True:
+        ctx.set_font_size(size)
+        lines, cur = [], ''
+        for w in text.split():
+            test = (cur + ' ' + w).strip()
+            if ctx.text_extents(test).x_advance <= 960 or not cur:
+                cur = test
+            else:
+                lines.append(cur)
+                cur = w
+        lines.append(cur)
+        if (len(lines) <= 3 and max(ctx.text_extents(l).x_advance for l in lines) <= 960) or size <= 44:
+            break
+        size -= 4
+    lh = size * 1.15
+    y0 = 190 + size * 0.8
+    for i, l in enumerate(lines):
+        e = ctx.text_extents(l)
+        x, y = 540 - e.x_advance / 2, y0 + i * lh
+        ctx.new_path()
+        ctx.move_to(x, y)
+        ctx.text_path(l)
+        ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+        ctx.set_source_rgba(0, 0, 0, 1)
+        ctx.set_line_width(size * 0.16)
+        ctx.stroke_preserve()
+        ctx.set_source_rgba(1, 1, 1, 1)
+        ctx.fill()
+    ctx.restore()
+
+
 def red_circle(ctx, x, y, r, t, t0, dur=0.35):
     """a hand-drawn red circle that draws itself around (x, y) from t0 (scene coordinates)"""
     if t < t0:

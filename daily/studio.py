@@ -207,12 +207,15 @@ def setup(a):
                 assert old in t, '%s changed - update the square patch' % f
                 open(p, 'w').write(t.replace(old, new))
     elif engine in ('cartoon', 'blocky3d'):   # blocky3d: the Remotion project is the skill template as is
-        if c.get('format') == 'interactive_series':   # part tag / red circle / choice card over the frames
+        if c.get('format') in ('interactive_series', 'in_this_town'):   # title / part tag / circles / choice card over the frames
             kit = open(os.path.join(HERE, 'styles', 'series_kit.py')).read().replace(
                 "LANG = 'fr'", "LANG = '%s'" % c['language'][:2])
             open(os.path.join(d, 'tools', 'kit.py'), 'w').write(kit)
             shutil.copy2(os.path.join(STUDIO, 'tools', 'overlay.py'), os.path.join(d, 'tools', 'overlay.py'))
-            json.dump({'part': 1, 'circles': [], 'choice': None}, open(os.path.join(d, 'work', 'overlay.json'), 'w'))
+            ov = {'part': 1, 'circles': [], 'choice': None}
+            if c.get('format') == 'in_this_town':   # the premise line, pinned at the top (formats/in_this_town.md)
+                ov = {'title': '', 'part': None, 'circles': [], 'choice': None}
+            json.dump(ov, open(os.path.join(d, 'work', 'overlay.json'), 'w'))
     else:
         shutil.copytree(os.path.join(d, 'src', 'window'), os.path.join(d, 'src', 'story'))
         open(os.path.join(d, 'src', 'Root.tsx'), 'w').write(VOX_ROOT % {'H': H})
@@ -517,6 +520,12 @@ def finish(a):
         print('->', mp4)
         return qc(d, mp4, dur)
     if m['engine'] == 'blocky3d':
+        ovp = os.path.join(d, 'work', 'overlay.json')
+        if os.path.exists(ovp):
+            ov = json.load(open(ovp, encoding='utf-8'))
+            if 'title' in ov and not (ov.get('title') or '').strip():
+                sys.exit('format in_this_town: write the premise title in work/overlay.json "title" first '
+                         '(e.g. "In this town, ..." - formats/in_this_town.md)')
         blocky3d_final(d, m)
         _, shell = chromium()
         cmd = ['npx', 'remotion', 'render', 'src/index.ts', 'Final', 'work/video_silent.mp4', '--props=' + B3D + '/final.json',

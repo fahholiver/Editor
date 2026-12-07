@@ -1,5 +1,10 @@
 {
  "_comment": "TikTok search keywords per story format and language for viral_lab.py research (last 24 h). Each account searches the keywords of its format in its language + the 'en' ones (global trends). An account can add its own with \"niche_keywords\": [...] in accounts.json, and change the minimum views with \"viral_min_plays\" (default 100000) and the approval bar with \"viral_threshold\" (default 80).",
+ "in_this_town": {
+  "en": ["in this town", "in this town story", "in this world story", "animated story time", "scary story animation"],
+  "de-DE": ["in dieser stadt", "in dieser stadt geschichte", "animierte geschichte"],
+  "fr-FR": ["dans cette ville", "dans cette ville histoire", "histoire animée"]
+ },
  "confession": {
   "en": [
    "scary story",

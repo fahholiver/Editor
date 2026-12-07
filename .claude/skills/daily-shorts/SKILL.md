@@ -93,7 +93,9 @@ No video is made from a script the lab has not approved: `bootstrap.py` / `studi
   Instruction-type ideas (length, tone, style) apply from today on; note them in insights.
 - **Visual ideas:** new `[IMAGEM: …]` items in `/tmp/visual.txt` (images in `/tmp/visual/`, tile several into one
   look): adapt palette, light, sets, props, character look in today's drawing code; never trace the art. Note it.
-- **Series** (`interactive_series`): continue from the account's last log entry (`series`, `part`, `choice`).
+- **Series** (`interactive_series`, `in_this_town`): continue from the account's last log entry (`series`, `part`, `choice`);
+  `in_this_town` (mandraketoons, 2 posts a day): the `-2` slot continues the series the 1st slot posted that day.
+  Fill `work/overlay.json` `title` (the premise line) and `part` before `finish`.
 - Read the account's `daily/formats/<format>.md` + `daily/locales/<language>.md`; write natively in that
   language (the approved one ends up in `/home/user/motion/_story_<account>.txt`, dots → underscores) with title,
   slug (new, ≤ 20 chars ASCII), caption (use 2–4 of today's research hashtags that fit). Length = `seconds`/`words`. End on a comment question that loops back to the hook.

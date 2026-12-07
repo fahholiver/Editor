@@ -634,7 +634,7 @@ def sync(_a):
 
 
 BANK = 'script_bank.jsonl'
-NO_BANK_FORMATS = ('interactive_series',)
+NO_BANK_FORMATS = ('interactive_series', 'in_this_town')
 
 
 def _bank_load():

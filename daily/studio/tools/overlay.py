@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Screen overlays on rendered JPEG frames (engine `cartoon`, format interactive_series).
+"""Screen overlays on rendered JPEG frames (formats interactive_series and in_this_town; engines cartoon, blocky3d).
 
     python3 tools/overlay.py            # in the project: work/overlay.json + frames/ -> frames_ov/
 
 work/overlay.json (all optional, times in seconds):
-  {"part": 2,
+  {"title": "In this town, your shadow pays the rent",   # in_this_town: premise pinned at the top, whole video
+   "part": 2,
    "circles": [{"t0": 3.2, "t1": 6.0, "x": 540, "y": 900, "r": 160}],
    "choice": {"t0": 62.0, "question": "À QUI TU FAIS CONFIANCE ?", "a": "OUVRIR", "b": "FERMER", "next": 3}}
-Drawing comes from tools/kit.py (daily/styles/series_kit.py: part_tag, red_circle, choice_card).
+Drawing comes from tools/kit.py (daily/styles/series_kit.py: title_banner, part_tag, red_circle, choice_card).
 """
 import glob
 import json
@@ -32,6 +33,8 @@ for p in sorted(glob.glob('frames/f*.jpg')):
     for c in spec.get('circles', []):
         if c['t0'] <= t <= c.get('t1', 1e9):
             kit.red_circle(ctx, c['x'], c['y'], c['r'], t, c['t0'])
+    if spec.get('title'):
+        kit.title_banner(ctx, spec['title'], t, spec.get('title_t0', 0.0))
     if spec.get('part'):
         kit.part_tag(ctx, spec['part'])
     ch = spec.get('choice')
