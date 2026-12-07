@@ -91,6 +91,7 @@ No video is made from a script the lab has not approved: `bootstrap.py` / `studi
 - **Owner's ideas first:** a line of `/tmp/ideas.txt` (`<account|todas>: <idea>`) not yet in any `idea` field of
   the log is pending: use it today (max one per account; `todas` = best fit), pass `--idea "<line>"` to publish.
   Instruction-type ideas (length, tone, style) apply from today on; note them in insights.
+  A line marked `[USAR EM <date>]` waits for that date and on that day comes before every other idea for its account.
 - **Visual ideas:** new `[IMAGEM: …]` items in `/tmp/visual.txt` (images in `/tmp/visual/`, tile several into one
   look): adapt palette, light, sets, props, character look in today's drawing code; never trace the art. Note it.
 - **Series** (`interactive_series`, `in_this_town`): continue from the account's last log entry (`series`, `part`, `choice`);
