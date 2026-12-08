@@ -127,6 +127,18 @@ the fixed cast's keys, and `giant.json` (the account's giant colours, merged int
 - Traps: actors stand at y = 0 only, so roof scenes move the town, tower and giant down with `ROOF(floors)`; a camera
   below ~25 studs farther than ~105 studs from the town centre is inside the buildings; the giant is ~106 studs tall
   at scale 5, so close-ups need the camera 25+ studs from its head; every effect is a pure function of the frame.
+- **Character kit (owner 2026-12-08)**: `daily/studio/blocky3d_cast/_kit.json` = 6 ready side characters built from the
+  owner's avatar references (techniques only, never a Roblox avatar): `gamer` (messy hair, glasses, black hoodie, green
+  pendant), `skater` (wavy hair, open black jacket over a blue tee), `denim` (messy bun, denim jacket over a striped tee,
+  yellow bandana), `goth` (long white hair, headband, laced top, fluffy-cuff boots), `emo` (fluffy fringe, black tee,
+  chain, faded jeans), `prep` (blazer, shirt, loose tie). `setup` adds them to every project's `cast.json`. New parts for
+  any character (hair `messy/fluffy/wavy/messyBun/longFringe`, torso `hoodie/jacket/blazer/laced`, legs `wash/sole/boots`,
+  extras `pendant/chain/headband/bow/bandana/crossbag`): the skill's `references/catalogue.md`.
+- **More places (owner 2026-12-08)**: set `townPlace` (`place`: supermarket, school, hospital, police, fireStation, bank,
+  cafe, gasStation, house, mansion, playground, beach, petShop, daycare) at street level, set `shop` = inside the
+  supermarket with the hero's till, and `toyTown` now has a ring of 8 landmarks around the plaza. Place types from the
+  Roblox API (most played town roleplay games, `daily/studio/research/`); never a game's map, logo or sign. Use them:
+  a story "at the hospital" happens at the hospital, the hero at the till happens in `shop`.
 - **Music (owner 2026-12-06)**: every blocky3d video uses the owner's track `daily/assets/blocky3d_music.mp3` as its
   only music (also on accounts with `music_bed: false`; the music cues of `work/score.json` are not used, its SFX are).
   Level: -20 dB under the voice in pauses, -26 dB while the voice talks (`B3D_MUSIC_DB`, `B3D_DUCK_DB` in studio.py),

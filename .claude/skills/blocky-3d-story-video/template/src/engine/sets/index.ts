@@ -11,6 +11,7 @@ import { buildCourtyard, FIRE_COURTYARD, WATER_COURTYARD, type CourtyardParams }
 import { buildVolcano, VOLCANO_DEFAULTS, type VolcanoParams } from "./volcano";
 import { buildKitchen, KITCHEN_DEFAULTS, type KitchenParams } from "./kitchen";
 import { buildToyTown, TOY_TOWN_DEFAULTS, type ToyTownParams } from "./toyTown";
+import { buildShop, buildTownPlace, SHOP_DEFAULTS, TOWN_PLACE_DEFAULTS, type ShopParams, type TownPlaceParams } from "./places";
 import { buildNightField, NIGHT_FIELD_DEFAULTS, type NightFieldParams } from "./nightField";
 
 /** a set may return effects it placed itself (e.g. flames on its fire bowls); the shot updates them every frame */
@@ -53,3 +54,5 @@ sets.add("volcano", (scene, p, seed) => {
 });
 
 sets.add("toyTown", (scene, p) => buildToyTown(scene, { ...TOY_TOWN_DEFAULTS, ...(p as Partial<ToyTownParams>) }));
+sets.add("townPlace", (scene, p) => buildTownPlace(scene, { ...TOWN_PLACE_DEFAULTS, ...(p as Partial<TownPlaceParams>) }));
+sets.add("shop", (scene, p) => buildShop(scene, { ...SHOP_DEFAULTS, ...(p as Partial<ShopParams>) }));

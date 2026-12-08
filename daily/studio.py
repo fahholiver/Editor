@@ -345,7 +345,9 @@ def blocky3d_project(d, story, words, dur, account=None):
     cd = os.path.join(STUDIO, 'blocky3d_cast')
     f = os.path.join(cd, '%s.json' % account)
     fixed = json.load(open(f if account and os.path.exists(f) else os.path.join(cd, '_default.json'), encoding='utf-8'))
-    json.dump(fixed['cast'], open(os.path.join(p, 'cast.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    kit = json.load(open(os.path.join(cd, '_kit.json'), encoding='utf-8'))['cast']   # character kit (owner 2026-12-08)
+    cast = {**{k: v for k, v in kit.items() if k not in fixed['cast']}, **fixed['cast']}
+    json.dump(cast, open(os.path.join(p, 'cast.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     json.dump(fixed.get('giant', {}), open(os.path.join(p, 'giant.json'), 'w'), indent=1)
     s = open(os.path.join(ex, 'make_story.py')).read().replace('"audio/toy-giant.wav"', 'None')
     s = s.replace('A("me"', 'A("hero"').replace('A("lady"', 'A("mom"')   # the example's actors -> the fixed cast
@@ -356,6 +358,7 @@ def blocky3d_project(d, story, words, dur, account=None):
           'never name a real store or chain.' % (os.path.basename(f) if account and os.path.exists(f) else '_default.json',
                                                 ', '.join(fixed['cast']), ' (%s)' % fixed['hero_name'] if fixed.get('hero_name') else '',
                                                 fixed.get('uniform')))
+    print('character kit (studio/blocky3d_cast/_kit.json) also in cast.json: %s' % ', '.join(k for k in kit if k not in fixed['cast']))
 
 
 def blocky3d_final(d, m, keep=None):

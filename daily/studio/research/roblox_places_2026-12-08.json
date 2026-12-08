@@ -1,0 +1,167 @@
+{
+ "_comment": "Roblox API research 2026-12-08 (apis.roblox.com search + games.roblox.com details): the most played town / life roleplay experiences that day, used only to pick which PLACE TYPES our toy town needs (townPlace / toyTown landmarks). Never copy a game's map, building, logo or name into a video.",
+ "place_types_mentioned": {
+  "cars/vehicles": 13,
+  "houses": 12,
+  "police": 8,
+  "pets": 7,
+  "school": 5,
+  "shops": 5,
+  "office": 3,
+  "daycare": 3,
+  "mansion": 3,
+  "hospital": 2,
+  "bank": 2,
+  "beach": 2,
+  "camp": 2,
+  "park": 2,
+  "vet": 2,
+  "cafe": 1,
+  "grocery/supermarket": 2,
+  "fire station": 0,
+  "gas station": 0,
+  "airport": 1,
+  "cinema": 1,
+  "pier": 1,
+  "hair salon": 1
+ },
+ "built": [
+  "supermarket",
+  "school",
+  "hospital",
+  "police",
+  "fireStation",
+  "bank",
+  "cafe",
+  "gasStation",
+  "house",
+  "mansion",
+  "playground",
+  "beach",
+  "petShop",
+  "daycare",
+  "shop (supermarket inside)"
+ ],
+ "games": [
+  {
+   "name": "Brookhaven 🏡RP",
+   "playing": 365984,
+   "visits": 90177363697,
+   "genre": "Town and City"
+  },
+  {
+   "name": "Berry Avenue 🏠 RP",
+   "playing": 58687,
+   "visits": 9072561940,
+   "genre": "Town and City"
+  },
+  {
+   "name": "LifeTogether 🏠 RP",
+   "playing": 27430,
+   "visits": 4190762727,
+   "genre": "Town and City"
+  },
+  {
+   "name": "[❄️] Welcome to Bloxburg ",
+   "playing": 20560,
+   "visits": 10188358495,
+   "genre": "Town and City"
+  },
+  {
+   "name": "Dubai 🏡 RP [WINTER! ❄️]",
+   "playing": 14561,
+   "visits": 358028134,
+   "genre": "All"
+  },
+  {
+   "name": "Dreamville 🏡 RP [Winter! ❄️]",
+   "playing": 13862,
+   "visits": 432148451,
+   "genre": "All"
+  },
+  {
+   "name": "Greenville RP (✨VOLKSWAGEN!)",
+   "playing": 7463,
+   "visits": 1498876421,
+   "genre": "Town and City"
+  },
+  {
+   "name": "NewSmith 🏡 RP [Winter⛄]",
+   "playing": 6695,
+   "visits": 820028627,
+   "genre": "Town and City"
+  },
+  {
+   "name": "[🏠MANSIONS] San Diego Roleplay",
+   "playing": 6253,
+   "visits": 265220010,
+   "genre": "All"
+  },
+  {
+   "name": "Metro Life 🎄 City RP",
+   "playing": 6135,
+   "visits": 2425314363,
+   "genre": "Town and City"
+  },
+  {
+   "name": "[👮🏻‍♂️🚨] You and Me in Cali 🏡 RP",
+   "playing": 5031,
+   "visits": 26763673,
+   "genre": "All"
+  },
+  {
+   "name": "[🎧 TEENS] SweetPit City 🏠 RP",
+   "playing": 3264,
+   "visits": 9709366,
+   "genre": "All"
+  },
+  {
+   "name": "Main Street 🏡RP",
+   "playing": 2931,
+   "visits": 167466079,
+   "genre": "Town and City"
+  },
+  {
+   "name": "Highschool Experience RP",
+   "playing": 2595,
+   "visits": 47714406,
+   "genre": "All"
+  },
+  {
+   "name": "Kika Town RP",
+   "playing": 2548,
+   "visits": 3302842,
+   "genre": "All"
+  },
+  {
+   "name": "Calla City 🏡 RP",
+   "playing": 2131,
+   "visits": 122479313,
+   "genre": "All"
+  },
+  {
+   "name": "Livetopia 🎄 RP",
+   "playing": 2030,
+   "visits": 5526805921,
+   "genre": "Town and City"
+  },
+  {
+   "name": "Hazelvalley 🏡🌲 RP",
+   "playing": 2026,
+   "visits": 26534449,
+   "genre": "All"
+  },
+  {
+   "name": "Deermont 🏡RP",
+   "playing": 1989,
+   "visits": 321895636,
+   "genre": "All"
+  },
+  {
+   "name": "New City🏠RP",
+   "playing": 1935,
+   "visits": 1386860,
+   "genre": "All"
+  }
+ ]
+}

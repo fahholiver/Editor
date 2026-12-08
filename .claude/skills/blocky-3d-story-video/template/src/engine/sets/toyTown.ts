@@ -7,14 +7,15 @@
 // `y` moves everything down so a shot can stand its actors on the tower roof (actors always stand on y = 0).
 // Pure functions of the frame: no Math.random, no state between frames.
 import * as THREE from "three";
+import { landmark } from "./places";
 
 export const M = 5.2 / 2.45;
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 export const rnd = (s) => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const back = (t, s = 1.8) => { const u = t - 1; return 1 + u * u * ((s + 1) * u + s); };
-const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.85, metalness: 0, flatShading: true, ...o });
+export const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.85, metalness: 0, flatShading: true, ...o });
 
-class Batch {
+export class Batch {
   p = []; n = []; u = []; c = []; i = []; v = 0;
   add(g, m, color, uvf?) {
     const pos = g.attributes.position, nor = g.attributes.normal, uv = g.attributes.uv;
@@ -28,6 +29,16 @@ class Batch {
     }
     if (g.index) for (let k = 0; k < g.index.count; k++) this.i.push(g.index.getX(k) + this.v);
     else for (let k = 0; k < pos.count; k++) this.i.push(k + this.v);
+    this.v += pos.count;
+  }
+  /** append an already coloured, already placed geometry (keeps its per-vertex colours) */
+  addColored(geo, col) {
+    const pos = geo.attributes.position, nor = geo.attributes.normal, uv = geo.attributes.uv;
+    for (let k = 0; k < pos.count; k++) {
+      this.p.push(pos.getX(k), pos.getY(k), pos.getZ(k)); this.n.push(nor.getX(k), nor.getY(k), nor.getZ(k));
+      this.u.push(uv ? uv.getX(k) : 0, uv ? uv.getY(k) : 0); this.c.push(col.getX(k), col.getY(k), col.getZ(k));
+    }
+    for (let k = 0; k < geo.index.count; k++) this.i.push(geo.index.getX(k) + this.v);
     this.v += pos.count;
   }
   box(w, h, d, x, y, z, color, ry = 0, uvf = null, rx = 0, rz = 0) {
@@ -47,7 +58,7 @@ class Batch {
   }
 }
 
-function canvasTex(w, h, draw) {
+export function canvasTex(w, h, draw) {
   const c = document.createElement("canvas"); c.width = w; c.height = h;
   draw(c.getContext("2d"));
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
@@ -73,17 +84,28 @@ const facadeUV = (w, h, d, tile = 3) => (k, u, v) => {
 };
 const facadeMat = (lit) => mat("#ffffff", { vertexColors: true, map: win().map, emissive: "#ffd58a", emissiveMap: win().lit, emissiveIntensity: lit });
 
-export type ToyTownParams = { y: number; size: number; block: number; clear: number; seed: number; lit: number; grass: string; mountains: boolean; clouds: number };
-export const TOY_TOWN_DEFAULTS: ToyTownParams = { y: 0, size: 260, block: 14, clear: 52, seed: 7, lit: 0, grass: "#8fbf6a", mountains: true, clouds: 7 };
+export type ToyTownParams = { y: number; size: number; block: number; clear: number; seed: number; lit: number; grass: string; mountains: boolean; clouds: number; landmarks: boolean | string[] };
+export const TOY_TOWN_DEFAULTS: ToyTownParams = { y: 0, size: 260, block: 14, clear: 52, seed: 7, lit: 0, grass: "#8fbf6a", mountains: true, clouds: 7, landmarks: true };
+// the ring of landmarks around the plaza (owner 2026-12-08), clockwise from the right of the camera's default view (+X):
+// angle in degrees around the plaza centre (0 = +X, 90 = +Z toward the camera); every front faces the plaza
+export const LANDMARKS: [string, number][] = [["supermarket", 22], ["school", 67], ["hospital", 112], ["police", 157], ["fireStation", 202],
+  ["bank", 247], ["cafe", 292], ["gasStation", 337]];
 
 export const buildToyTown = (scene: THREE.Scene, p: ToyTownParams) => {
   const grp = new THREE.Group(); grp.scale.setScalar(M); grp.position.y = p.y; scene.add(grp);
   const facade = new Batch(), plain = new Batch(), trees = new Batch();
   const cols = ["#f4f1ea", "#e9eef4", "#dfe8f0", "#f2e6dc", "#e6e9ee", "#f6efe1", "#dde6e9", "#efe4e8"];
   const houseCols = ["#f0d9c4", "#d7e4f0", "#f3e5b5", "#e4d0e0", "#d5e8d4"], roofCols = ["#c9604f", "#7d8ea8", "#a35d4a", "#5f6f8a"];
+  const lmR = p.clear + 19, lms = !p.landmarks ? [] : LANDMARKS.filter(([k]) => p.landmarks === true || (p.landmarks as string[]).includes(k))
+    .map(([k, a]) => ({ k, x: Math.cos((a * Math.PI) / 180) * lmR, z: Math.sin((a * Math.PI) / 180) * lmR }));
+  for (const l of lms) {   // built in studs, scaled to about 78 % in this town's metres; front toward the plaza
+    const m = landmark(l.k as any, p.seed); m.scale.setScalar(0.78 / M); m.position.set(l.x, 0, l.z); m.rotation.y = Math.atan2(-l.x, -l.z);
+    m.userData.glass.material.emissiveIntensity = p.lit * 0.6; grp.add(m);
+  }
   for (let gx = -p.size; gx <= p.size; gx += p.block) for (let gz = -p.size; gz <= p.size; gz += p.block) {
     const r = Math.hypot(gx, gz), s = gx * 13.1 + gz * 7.7 + p.seed;
     if (r < p.clear || r > p.size) continue;
+    if (lms.some((l) => Math.hypot(gx - l.x, gz - l.z) < 21)) continue;
     const inner = r < p.size * 0.55;
     for (let k = 0; k < (inner ? 1 : 2); k++) {
       const ox = inner ? 0 : (k ? 3 : -3), oz = inner ? 0 : (k ? -2.5 : 2.5);
