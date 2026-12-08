@@ -126,11 +126,11 @@ export const buildHair = (style: HairStyle, color: string) => {
       add(grp, box, mat, [0, 1.04, 0.5], [0.35, 0, 0], [1.0, 0.18, 0.16]);
       break;
     }
-    case "longFringe": { // long straight hair down the back with a blunt fringe and front locks over the shoulders
-      add(grp, cap(R + 0.05, 0.5, 14), mat, [0, 0.86, 0]);
-      add(grp, box, mat, [0, 1.03, 0.52], [0.12, 0, 0], [1.2, 0.2, 0.18]);
-      add(grp, box, mat, [0, -0.1, -0.42], [0.05, 0, 0], [1.5, 2.3, 0.5]);
-      for (const sx of [-1, 1]) add(grp, box, mat, [sx * 0.64, 0.1, 0.12], [0, 0, sx * 0.04], [0.2, 1.9, 0.62]);
+    case "longFringe": { // long straight hair down the back with a blunt fringe and thin locks framing the face
+      add(grp, cap(R + 0.03, 0.46, 14), mat, [0, 0.88, -0.02]);
+      add(grp, box, mat, [0, 1.06, 0.5], [0.18, 0, 0], [1.1, 0.16, 0.14]);
+      add(grp, box, mat, [0, 0.05, -0.5], [0.06, 0, 0], [1.25, 2.1, 0.26]);
+      for (const sx of [-1, 1]) add(grp, box, mat, [sx * 0.63, 0.25, 0.22], [0, 0, sx * 0.03], [0.12, 1.6, 0.36]);
       break;
     }
     case "beanie": // H11
@@ -173,8 +173,8 @@ export const buildExtras = (list: { kind: string; color: string; color2?: string
       if (e.kind === "chain") add(body, new THREE.BoxGeometry(0.17, 0.17, 0.05), m2, [0, 3.24, 0.55], [0, 0, Math.PI / 4]);   // a small diamond tag
       else add(body, new THREE.BoxGeometry(0.22, 0.3, 0.08), new THREE.MeshStandardMaterial({ color: e.color2 ?? e.color, roughness: 0.3, emissive: e.color2 ?? e.color, emissiveIntensity: 0.25 }), [0, 3.24, 0.56]);
     } else if (e.kind === "headband" || e.kind === "bow") {   // a band over the head from ear to ear (headband), and/or a bow at the top side (color2)
-      if (e.kind === "headband") add(head, new THREE.TorusGeometry(0.7, 0.06, 8, 24, Math.PI), m, [0, 0.9, 0.1], [-0.35, 0, 0]);
-      const bm = e.kind === "headband" ? m2 : m, bx = new THREE.BoxGeometry(0.26, 0.2, 0.08);
+      if (e.kind === "headband") add(head, new THREE.TorusGeometry(0.69, 0.05, 8, 24, Math.PI), m, [0, 0.92, 0.12], [-0.25, 0, 0]);
+      const bm = e.kind === "headband" ? m2 : m, bx = new THREE.BoxGeometry(0.2, 0.16, 0.07);
       for (const sx of [-1, 1]) add(head, bx, bm, [0.42 + sx * 0.14, 1.36, 0.28], [0, 0, sx * 0.5]);
       add(head, new THREE.BoxGeometry(0.1, 0.12, 0.1), bm, [0.42, 1.36, 0.3]);
     } else if (e.kind === "bandana") {   // a knotted neckerchief: a band at the neck and a triangle pointing down the chest
