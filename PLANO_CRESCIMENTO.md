@@ -101,3 +101,33 @@ Meta para seguir em frente: **tempo médio ≥ 35 % e algum vídeo ≥ 10 mil vi
   Paga por mil views "qualificadas", então retenção alta paga mais.
 - **YouTube Shorts** (Coyote's Jazz): os mesmos vídeos. Monetiza com 1 mil inscritos + 10 mi de views de Shorts em 90 dias.
 - **Séries geram seguidores**, e seguidores destravam o Creator Rewards. Por isso a Fase 1 aposta em séries.
+
+## 4. Conferência de 10/12 (3 dias de in_this_town, 30 s, 2/dia)
+| vídeo | views | tempo médio | % assistido |
+|---|---|---|---|
+| A Pound Per Word (P1) | 642 | 14,4 s | **44 %** |
+| A Pound Per Word (P2) | 627 | 9,3 s | 31 % |
+| The Till Charges Years (P1) | 668 | 9,3 s | 33 % |
+| The Till Charges Years (P2) | 415 | 8,4 s | 27 % |
+| The Till Charges Years (P3) | 596 | 10,8 s | 34 % |
+| Your Price Tag (P1) | 563 | 11,0 s | 37 % (8 % de engajamento) |
+
+- **A retenção dobrou** (27–44 % contra 9–23 % antes), mas o tempo médio (~10 s) não bateu a meta de 15 s.
+- **As views não mudaram:** 415–668. A meta de 2 mil views não foi atingida.
+- As **Partes 2/3 seguram menos que a Parte 1**: quem cai no vídeo sem ter visto a parte 1 sai.
+- **Achado principal:** desde o começo de novembro, **as views de todas as 15 contas ficam presas numa faixa estreita**, seja qual for o vídeo.
+  Out/2026: 18 % dos posts entre 450 e 750 views, 10 % melhores acima de 11 mil, máximo 462 mil.
+  20/11–08/12: **60–64 %** dos posts entre 450 e 750 views, 10 % melhores abaixo de ~1 mil.
+  Vídeos com 44 % de retenção ou 10 % de engajamento recebem as mesmas ~600 views que vídeos ruins.
+  Isso aponta para um **teto na conta (ou no conjunto de contas)**, não só no conteúdo.
+- Suspeitas, por ordem: (1) 15 contas operadas do mesmo aparelho/rede, num país diferente do público-alvo;
+  (2) penalidade por reposts (recortes de novela, out/2026); (3) mudanças do começo de novembro
+  (postagem diária em massa, rótulo de IA em todos os posts desde 10/11).
+
+### Próximos passos
+1. **No app (o dono):** TikTok Studio → um vídeo recente → origem do tráfego (% Para você × Seguindo) e **países** da audiência;
+   e Configurações → Status da conta (violações/restrições). Isso diz qual suspeita é a certa.
+2. **Manter** in_this_town, 30 s e 2 por dia, mas **cada parte precisa se sustentar sozinha**:
+   regra + gancho novo em toda parte, sem depender da anterior.
+3. **Testar uma conta nova em português (Brasil)**, no país onde o celular está, com o mesmo formato.
+   Se ela passar das ~600 views, o problema é o país/a confiança das contas atuais. O Creator Rewards também existe no Brasil.
