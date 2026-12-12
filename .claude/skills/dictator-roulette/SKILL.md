@@ -1,6 +1,6 @@
 ---
 name: dictator-roulette
-description: Makes a ~95 s vertical "Dictator Roulette" short - a roulette of dictators picks one who "now becomes your father", then the viewer lives under him in 2nd person (real, checked facts, red-keyword captions, counters, hard cuts every ~2.5 s), in our own flat 2D art, with voice, the channel's background music, and optional posting through Buffer. Use when the owner says "dictator roulette", "roleta de ditadores", "faz o próximo ditador", asks for a video about life under a dictator in this style, or wants one posted (e.g. on mandraketoons).
+description: Makes a 1.5–2.9 min (90–174 s) vertical "Dictator Roulette" short - a roulette of dictators picks one who "now becomes your father", then the viewer lives under him in 2nd person (real, checked facts, red-keyword captions, counters, hard cuts every ~2.5 s), in our own flat 2D art, with voice, the channel's background music, and optional posting through Buffer. Use when the owner says "dictator roulette", "roleta de ditadores", "faz o próximo ditador", asks for a video about life under a dictator in this style, or wants one posted (e.g. on mandraketoons).
 ---
 
 # Dictator Roulette
@@ -25,7 +25,10 @@ Not one already done (check `examples/` and the account's story log). If he is n
 line (slug, name lines, country, look: hair/hat, outfit colour, extra = mustache/glasses/shades/medals/mole), add the
 slug to `RING` in `render_intro.py` (keep 10 entries: replace one), and run `python3 build_kit.py`.
 
-## 2. Script (~235 words → ~95 s with the 0.40 s line gaps)
+## 2. Script — length 1.5 to 2.9 min (90–174 s), owner 2026-12-12
+~2.45 words per second of video with the 0.40 s line gaps: 90 s ≈ 220 words / 33 lines, 120 s ≈ 300 words / 45 lines,
+174 s ≈ 425 words / 65 lines (174 s = the music track's length: never longer). Aim for ~120–150 s unless the owner
+says otherwise: more chapters (a new era, a new rule), not longer sentences.
 Lines, one sentence each, ≤ 8 words where possible (one line = one scene):
 1. `One of these dictators now becomes your father.`
 2. `Let's see who it is.`
@@ -33,7 +36,7 @@ Lines, one sentence each, ≤ 8 words where possible (one line = one scene):
 4. one verdict from the list in `daily/formats/dictator_roulette.md` — not the one used last time
 5. `<City>, <year>.` then "Dad's rules…" — the dictator is "Dad", the viewer is the kid in the white shirt + red scarf
 6. chapters of 3–5 lines: absurd rule → what it does to you → a number; mid-hooks around 35 s and 65 s
-   (`And it's not only …`, `So why not just leave?`)
+   (`And it's not only …`, `So why not just leave?`) — one mid-hook every ~30 s
 7. the fall / death, told flat; last line = one dry irony line, no moral, no call to action
 
 Facts must be real: check each number and date (web search) and list them with a confidence note, as in
@@ -53,7 +56,7 @@ v.build('body.txt', 'vbody', PROVIDER, VOICE)                   # lines 5-end
   short request first; on 402/`paid_plan_required` or no credit, tell the owner and ask (the owner chose
   "free" once: then use Edge).
 - Free: `provider='edge'`, voice `en-GB-RyanNeural` (`pip install edge-tts` if missing).
-- Body length target ≈ 84–86 s; tune `GAP_LINE` (total = 9.3 + body + 1.1 hold).
+- Body length = target − 10.4 s (total = 9.3 + body + 1.1 hold); tune `GAP_LINE` (0.30–0.50) to land in 90–174 s.
 
 ## 4. Scenes
 Copy `scenes_ceausescu.py` → `scenes_<slug>.py`: `DICTATOR`, `NAME` (caps, with accents), and one `dict` per body
@@ -74,7 +77,7 @@ python3 $K/render_body.py $K/scenes_<slug>.py $S/vbody $S/body.txt $S/body.mp4  
 Then concat `intro.mp4` + `body.mp4` (`-f concat -c copy`) and mix: intro_voice.wav + body narration delayed
 9300 ms (`apad` to the video length), music `volume=0.22` trimmed to length with 0.5 s fade-in / 1.8 s fade-out,
 `loudnorm=I=-13:TP=-1`. Mux with `-c:v copy -c:a aac -b:a 192k`. The exact command is in the Ceaușescu run
-(see git log / this skill's example): result 1080×1920, 30 fps, ~95 s, ≈ -13 LUFS.
+(see git log / this skill's example): result 1080×1920, 30 fps, 90–174 s, ≈ -13 LUFS. Body render ≈ 1.3 s per second of video.
 
 **Check before delivering:** 12–18 frames tiled into one sheet (`ffmpeg -ss t … -vf scale=216:-2`, `tile`): captions
 not cut or overlapping, counters inside their box, nothing hidden under the caption band (y 1440–1600), header

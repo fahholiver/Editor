@@ -1,4 +1,4 @@
-# Format: dictator_roulette — "Dictator Roulette", you live under a dictator (2nd person, ~90–100 s)
+# Format: dictator_roulette — "Dictator Roulette", you live under a dictator (2nd person, 1.5–2.9 min = 90–174 s)
 
 Reference: owner's 3 videos of 2026-12-12 (Kim Jong-un, Mao, Stalin). Full analysis: `daily/viral/dictator_roulette_analysis.md`.
 Never copy the original story text, art or characters — only the technique.
@@ -37,7 +37,7 @@ Never copy the original story text, art or characters — only the technique.
 ## Body
 - Same "father" frame after the hook: "<Country>, <year>. You are the child of <dictator>…" — the viewer is the
   white-shirt, red-scarf kid; the dictator is the father figure who rules the home. Keep the facts real and checked.
-- 38–42 scenes × ~2.4 s, ≤ 8 words per sentence, 1 scene per sentence, header "DICTATOR ROULETTE · <NAME> · <place/time>".
+- Length 90–174 s (owner 2026-12-12; ~2.45 words/s → 220–425 words, 33–65 scenes, aim ~120–150 s); ~2.5 s per scene, ≤ 8 words per sentence, 1 scene per sentence, header "DICTATOR ROULETTE · <NAME> · <place/time>".
 - Chapters of 8–12 s: absurd rule → personal consequence → number (animated counter) → next.
-- Mid-hooks at ~35 s and ~65 s ("And it's not only you.", "So why not just leave?").
+- A mid-hook every ~30 s ("And it's not only you.", "So why not just leave?").
 - Ending: one dry irony line aimed at "you" or at the dictator; no moral, no spoken CTA.
