@@ -46,15 +46,38 @@ def bean(d, cx, top, w, who, s=2, eyes='white', grin=False, body=True, h_scale=1
     hh = int(w * 0.95 * h_scale)
     skin, hair, hc, suit = who['skin'], who['hair'], who['hc'], who['suit']
     if body:
-        bw, bh = int(w * 0.82), int(w * 1.15)
-        d.rounded_rectangle([cx - bw // 2, top + hh - w * .08, cx + bw // 2, top + hh + bh], int(w * .12), fill=suit, outline=(15, 12, 14), width=s * 2)
+        O, ow = (15, 12, 14), s * 2
+        bw, bh = int(w * 0.70), int(w * 0.78)                     # torso
+        ty = top + hh - w * .06
+        pants = who.get('pants') or tuple(max(0, int(c * .55)) for c in suit)
+        lw, ll = w * .2, w * .5                                    # legs: width, length
+        for sx in (-1, 1):
+            lx = cx + sx * bw * .22
+            d.rounded_rectangle([lx - lw / 2, ty + bh - w * .1, lx + lw / 2, ty + bh + ll], int(lw * .4), fill=pants, outline=O, width=ow)
+            d.rounded_rectangle([lx - lw * .7 + sx * lw * .25, ty + bh + ll - w * .06, lx + lw * .7 + sx * lw * .25, ty + bh + ll + w * .07], int(w * .06), fill=(28, 24, 26), outline=O, width=ow)
+        aw, al = w * .17, w * .62                                  # arms hang slightly out, sleeve + hand
+        for sx in (-1, 1):
+            ax0, ay0 = cx + sx * bw * .48, ty + w * .1
+            ax1, ay1 = ax0 + sx * w * .14, ay0 + al
+            steps = 12
+            for i in range(steps + 1):
+                u = i / steps; x = ax0 + (ax1 - ax0) * u; y = ay0 + (ay1 - ay0) * u
+                d.ellipse([x - aw / 2 - ow, y - aw / 2 - ow, x + aw / 2 + ow, y + aw / 2 + ow], fill=O)
+            for i in range(steps + 1):
+                u = i / steps; x = ax0 + (ax1 - ax0) * u; y = ay0 + (ay1 - ay0) * u
+                d.ellipse([x - aw / 2, y - aw / 2, x + aw / 2, y + aw / 2], fill=suit)
+            d.ellipse([ax1 - w * .1, ay1 - w * .04, ax1 + w * .1, ay1 + w * .16], fill=skin, outline=O, width=ow)
+        d.rounded_rectangle([cx - bw // 2, ty, cx + bw // 2, ty + bh], int(w * .14), fill=suit, outline=O, width=ow)
+        d.rectangle([cx - bw // 2 + ow, ty + bh * .82, cx + bw // 2 - ow, ty + bh * .9], fill=tuple(max(0, int(c * .6)) for c in suit))   # belt
         if who['x'] == 'scarf':
-            d.polygon([(cx - bw * .22, top + hh - w * .02), (cx + bw * .22, top + hh - w * .02), (cx, top + hh + w * .38)], fill=RED)
+            d.polygon([(cx - bw * .26, ty + w * .02), (cx + bw * .26, ty + w * .02), (cx, ty + w * .36)], fill=RED, outline=O)
+        else:
+            d.polygon([(cx - bw * .18, ty + w * .01), (cx + bw * .18, ty + w * .01), (cx, ty + w * .2)], fill=tuple(min(255, int(c * 1.3) + 20) for c in suit))   # collar
+        for i in range(3):
+            d.ellipse([cx - w * .025, ty + w * (.28 + i * .15), cx + w * .025, ty + w * (.33 + i * .15)], fill=O)
         if who['x'] == 'medals':
             for i in range(3):
-                d.rectangle([cx - bw * .3 + i * w * .13, top + hh + w * .25, cx - bw * .3 + i * w * .13 + w * .09, top + hh + w * .34], fill=(220, 60, 60) if i % 2 else (60, 90, 200))
-        for sx in (-1, 1):
-            d.ellipse([cx + sx * bw * .55 - w * .1, top + hh + bh * .55, cx + sx * bw * .55 + w * .1, top + hh + bh * .55 + w * .2], fill=skin, outline=(15, 12, 14), width=s * 2)
+                d.rectangle([cx - bw * .38 + i * w * .11, ty + w * .25, cx - bw * .38 + i * w * .11 + w * .08, ty + w * .33], fill=(220, 60, 60) if i % 2 else (60, 90, 200))
     head = [cx - w // 2, top, cx + w // 2, top + hh]
     d.ellipse(head, fill=skin, outline=(15, 12, 14), width=s * 2)
     for sx in (-1, 1):  # ears
