@@ -17,17 +17,17 @@ RED, DRED, WHITE, GOLD = (232, 32, 40), (90, 8, 14), (255, 255, 255), (255, 190,
 SKIN, SKIN2 = (240, 190, 140), (150, 100, 70)
 
 # slug: name lines, country, skin, hair, outfit colour, extras
-CAST = {
-    'kim':      dict(n=('KIM', 'JONG-UN'), c='NORTH KOREA', skin=SKIN, hair='flat', hc=(30, 25, 25), suit=(30, 30, 34), x='round'),
-    'mao':      dict(n=('MAO', 'ZEDONG'), c='CHINA', skin=SKIN, hair='short', hc=(25, 25, 25), suit=(110, 118, 100), x='mole'),
-    'stalin':   dict(n=('JOSEPH', 'STALIN'), c='THE SOVIET UNION', skin=SKIN, hair='swept', hc=(35, 30, 28), suit=(150, 140, 110), x='mustache'),
-    'ceausescu': dict(n=('NICOLAE', 'CEAUȘESCU'), c='ROMANIA', skin=SKIN, hair='grey', hc=(160, 160, 165), suit=(40, 44, 60), x='glasses'),
-    'saddam':   dict(n=('SADDAM', 'HUSSEIN'), c='IRAQ', skin=SKIN2, hair='short', hc=(20, 20, 20), suit=(80, 90, 70), x='mustache'),
-    'pinochet': dict(n=('AUGUSTO', 'PINOCHET'), c='CHILE', skin=SKIN, hair='cap', hc=(70, 78, 90), suit=(90, 98, 110), x='shades'),
-    'mobutu':   dict(n=('MOBUTU', 'SESE SEKO'), c='ZAIRE', skin=(120, 80, 55), hair='hat', hc=(170, 130, 50), suit=(90, 90, 90), x='glasses'),
-    'trujillo': dict(n=('RAFAEL', 'TRUJILLO'), c='DOMINICAN REPUBLIC', skin=SKIN2, hair='cap', hc=(235, 235, 235), suit=(225, 225, 225), x='medals'),
-    'newin':    dict(n=('NE', 'WIN'), c='BURMA', skin=SKIN, hair='bald', hc=(0, 0, 0), suit=(240, 238, 230), x='glasses'),
-    'franco':   dict(n=('FRANCISCO', 'FRANCO'), c='SPAIN', skin=SKIN, hair='short', hc=(40, 35, 30), suit=(115, 108, 84), x='mustache'),
+CAST = {   # x = '+'-joined features: mustache thinstache glasses shades mole tie pockets epaulettes medals scarf
+    'kim':       dict(n=('KIM', 'JONG-UN'), c='NORTH KOREA', skin=SKIN, hair='flat', hc=(25, 22, 22), suit=(28, 28, 32), x='pockets'),
+    'mao':       dict(n=('MAO', 'ZEDONG'), c='CHINA', skin=SKIN, hair='receding', hc=(25, 25, 25), suit=(120, 126, 112), x='mole+pockets'),
+    'stalin':    dict(n=('JOSEPH', 'STALIN'), c='THE SOVIET UNION', skin=SKIN, hair='swept', hc=(45, 40, 36), suit=(160, 148, 112), x='mustache+pockets'),
+    'ceausescu': dict(n=('NICOLAE', 'CEAUȘESCU'), c='ROMANIA', skin=SKIN, hair='wavy', hc=(165, 165, 170), suit=(38, 42, 58), x='tie'),
+    'saddam':    dict(n=('SADDAM', 'HUSSEIN'), c='IRAQ', skin=(214, 168, 124), hair='beret', hc=(30, 30, 30), suit=(92, 100, 70), x='mustache+epaulettes'),
+    'pinochet':  dict(n=('AUGUSTO', 'PINOCHET'), c='CHILE', skin=SKIN, hair='peakcap', hc=(96, 104, 116), suit=(96, 104, 116), x='shades+thinstache+epaulettes+medals'),
+    'mobutu':    dict(n=('MOBUTU', 'SESE SEKO'), c='ZAIRE', skin=(120, 80, 55), hair='leopard', hc=(170, 130, 50), suit=(80, 84, 90), x='glasses+pockets'),
+    'trujillo':  dict(n=('RAFAEL', 'TRUJILLO'), c='DOMINICAN REPUBLIC', skin=(200, 150, 110), hair='peakcap', hc=(240, 240, 240), suit=(235, 235, 235), x='thinstache+epaulettes+medals'),
+    'newin':     dict(n=('NE', 'WIN'), c='BURMA', skin=(222, 180, 130), hair='bald', hc=(0, 0, 0), suit=(240, 238, 230), x='glasses'),
+    'franco':    dict(n=('FRANCISCO', 'FRANCO'), c='SPAIN', skin=SKIN, hair='balding', hc=(40, 35, 30), suit=(130, 118, 86), x='thinstache+epaulettes+pockets'),
 }
 YOU = dict(skin=SKIN, hair='short', hc=(40, 30, 25), suit=(245, 245, 245), x='scarf')   # the viewer: white shirt, red scarf
 
@@ -45,6 +45,7 @@ def bean(d, cx, top, w, who, s=2, eyes='white', grin=False, body=True, h_scale=1
     cx, top, w = cx * s, top * s, w * s
     hh = int(w * 0.95 * h_scale)
     skin, hair, hc, suit = who['skin'], who['hair'], who['hc'], who['suit']
+    X = set(who.get('x', '').split('+'))
     if body:
         O, ow = (15, 12, 14), s * 2
         bw, bh = int(w * 0.70), int(w * 0.78)                     # torso
@@ -69,26 +70,64 @@ def bean(d, cx, top, w, who, s=2, eyes='white', grin=False, body=True, h_scale=1
             d.ellipse([ax1 - w * .1, ay1 - w * .04, ax1 + w * .1, ay1 + w * .16], fill=skin, outline=O, width=ow)
         d.rounded_rectangle([cx - bw // 2, ty, cx + bw // 2, ty + bh], int(w * .14), fill=suit, outline=O, width=ow)
         d.rectangle([cx - bw // 2 + ow, ty + bh * .82, cx + bw // 2 - ow, ty + bh * .9], fill=tuple(max(0, int(c * .6)) for c in suit))   # belt
-        if who['x'] == 'scarf':
+        if 'scarf' in X:
             d.polygon([(cx - bw * .26, ty + w * .02), (cx + bw * .26, ty + w * .02), (cx, ty + w * .36)], fill=RED, outline=O)
-        else:
+        elif 'tie' not in X:
             d.polygon([(cx - bw * .18, ty + w * .01), (cx + bw * .18, ty + w * .01), (cx, ty + w * .2)], fill=tuple(min(255, int(c * 1.3) + 20) for c in suit))   # collar
         for i in range(3):
             d.ellipse([cx - w * .025, ty + w * (.28 + i * .15), cx + w * .025, ty + w * (.33 + i * .15)], fill=O)
-        if who['x'] == 'medals':
+        if 'tie' in X:
+            d.polygon([(cx - bw * .2, ty + w * .01), (cx + bw * .2, ty + w * .01), (cx, ty + w * .26)], fill=(245, 245, 245))
+            d.polygon([(cx - w * .04, ty + w * .04), (cx + w * .04, ty + w * .04), (cx + w * .05, ty + w * .4), (cx, ty + w * .46), (cx - w * .05, ty + w * .4)], fill=(150, 25, 30), outline=O)
+        if 'pockets' in X:
+            for sx in (-1, 1):
+                for py in (.22, .5):
+                    d.rectangle([cx + sx * bw * .28 - w * .08, ty + w * py, cx + sx * bw * .28 + w * .08, ty + w * (py + .12)], outline=O, width=s)
+        if 'epaulettes' in X:
+            for sx in (-1, 1):
+                d.rounded_rectangle([cx + sx * bw * .5 - w * .12, ty - w * .01, cx + sx * bw * .5 + w * .12, ty + w * .06], int(w * .03), fill=(230, 190, 60), outline=O, width=s)
+        if 'medals' in X:
             for i in range(3):
                 d.rectangle([cx - bw * .38 + i * w * .11, ty + w * .25, cx - bw * .38 + i * w * .11 + w * .08, ty + w * .33], fill=(220, 60, 60) if i % 2 else (60, 90, 200))
     head = [cx - w // 2, top, cx + w // 2, top + hh]
     d.ellipse(head, fill=skin, outline=(15, 12, 14), width=s * 2)
     for sx in (-1, 1):  # ears
         d.ellipse([cx + sx * w * .5 - w * .07, top + hh * .45, cx + sx * w * .5 + w * .07, top + hh * .62], fill=skin, outline=(15, 12, 14), width=s * 2)
-    if hair == 'flat':
-        d.rounded_rectangle([cx - w * .4, top - hh * .12, cx + w * .4, top + hh * .22], int(w * .08), fill=hc)
-    elif hair in ('short', 'swept', 'grey'):
+    O = (15, 12, 14)
+    if hair == 'flat':          # tall flat-top, shaved sides
+        d.chord([cx - w * .5, top, cx + w * .5, top + hh * .9], 200, 340, fill=(120, 105, 95))
+        d.rounded_rectangle([cx - w * .34, top - hh * .2, cx + w * .34, top + hh * .2], int(w * .06), fill=hc)
+    elif hair == 'receding':    # high forehead, hair pushed back on the sides
+        d.chord([cx - w * .5, top - hh * .02, cx + w * .5, top + hh * .95], 180, 215, fill=hc)
+        d.chord([cx - w * .5, top - hh * .02, cx + w * .5, top + hh * .95], 325, 360, fill=hc)
+        d.arc([cx - w * .46, top - hh * .02, cx + w * .46, top + hh * .6], 200, 340, fill=hc, width=int(w * .07))
+    elif hair == 'swept':       # thick swept-back hair
+        d.pieslice([cx - w * .52, top - hh * .1, cx + w * .52, top + hh * .9], 180, 360, fill=hc)
+        for i in range(4): d.arc([cx - w * (.4 - i * .05), top - hh * .02 + i * 6, cx + w * (.45 - i * .05), top + hh * .5], 200, 330, fill=tuple(min(255, c + 35) for c in hc), width=s * 2)
+    elif hair == 'wavy':
+        d.pieslice([cx - w * .5, top - hh * .03, cx + w * .5, top + hh * .95], 180, 360, fill=hc)
+        for i in range(5): d.ellipse([cx - w * .45 + i * w * .2, top - hh * .08, cx - w * .3 + i * w * .2, top + hh * .1], fill=hc)
+    elif hair == 'short':
         d.pieslice([cx - w * .5, top - hh * .02, cx + w * .5, top + hh * .95], 180, 360, fill=hc)
-    elif hair in ('cap', 'hat'):
-        d.pieslice([cx - w * .5, top - hh * .02, cx + w * .5, top + hh * .95], 180, 360, fill=hc)
-        d.rounded_rectangle([cx - w * .55, top + hh * .2, cx + w * .55, top + hh * .28], 6 * s, fill=hc)
+    elif hair == 'balding':
+        d.chord([cx - w * .5, top - hh * .02, cx + w * .5, top + hh * .95], 175, 225, fill=hc)
+        d.chord([cx - w * .5, top - hh * .02, cx + w * .5, top + hh * .95], 315, 365, fill=hc)
+    elif hair == 'peakcap':     # military peaked cap with badge
+        d.chord([cx - w * .56, top - hh * .25, cx + w * .56, top + hh * .5], 180, 360, fill=hc, outline=O, width=s * 2)
+        d.rectangle([cx - w * .5, top + hh * .1, cx + w * .5, top + hh * .25], fill=tuple(int(c * .6) for c in hc), outline=O, width=s * 2)
+        d.chord([cx - w * .45, top + hh * .14, cx + w * .45, top + hh * .4], 0, 180, fill=(20, 20, 22))
+        d.ellipse([cx - w * .06, top - hh * .02, cx + w * .06, top + hh * .1], fill=(230, 190, 60), outline=O, width=s)
+    elif hair == 'beret':
+        d.pieslice([cx - w * .5, top - hh * .02, cx + w * .5, top + hh * .95], 180, 360, fill=(20, 20, 20))
+        d.ellipse([cx - w * .55, top - hh * .2, cx + w * .45, top + hh * .2], fill=hc, outline=O, width=s * 2)
+        d.ellipse([cx - w * .3, top - hh * .05, cx - w * .18, top + hh * .07], fill=(220, 180, 60))
+    elif hair == 'leopard':     # leopard-skin toque
+        d.rounded_rectangle([cx - w * .42, top - hh * .32, cx + w * .42, top + hh * .2], int(w * .1), fill=(215, 170, 80), outline=O, width=s * 2)
+        import random as _r; rr = _r.Random(5)
+        for _ in range(16):
+            px, py = rr.uniform(-.36, .32), rr.uniform(-.28, .12)
+            d.ellipse([cx + w * px, top + hh * py, cx + w * (px + .07), top + hh * (py + .07)], fill=(60, 35, 15))
+    ey = top + hh * .46
     ey = top + hh * .46
     for sx in (-1, 1):
         ex, er = cx + sx * w * .2, w * .13
@@ -103,22 +142,27 @@ def bean(d, cx, top, w, who, s=2, eyes='white', grin=False, body=True, h_scale=1
             d.ellipse([ex - er * .35, ey - er * .35, ex + er * .35, ey + er * .35], fill=(20, 18, 20))
         d.line([ex - er * 1.3, ey - er * (1.5 if eyes == 'red' else 1.35), ex + er * 1.1 * -sx * -1 + (-er * 0 if eyes != 'red' else er * 0), ey - er * (1.1 if eyes == 'red' else 1.6)], fill=(20, 15, 15), width=int(er * .5)) if False else None
         d.line([ex - sx * er * 1.3, ey - er * 1.6, ex + sx * er * 1.0, ey - er * (1.15 if eyes == 'red' else 1.7)], fill=(20, 15, 15), width=int(er * .45))
-    if who['x'] == 'mustache':
-        d.pieslice([cx - w * .22, top + hh * .6, cx + w * .22, top + hh * .78], 0, 180, fill=(25, 20, 20))
-    if who['x'] == 'glasses':
+    d.arc([cx - w * .05, top + hh * .5, cx + w * .05, top + hh * .62], 20, 160, fill=O, width=s * 2)          # nose
+    if 'mustache' in X:         # thick moustache under the nose
+        d.chord([cx - w * .2, top + hh * .58, cx + w * .2, top + hh * .74], 180, 360, fill=hc if hc != (0, 0, 0) else (25, 20, 20))
+        d.rounded_rectangle([cx - w * .21, top + hh * .63, cx + w * .21, top + hh * .7], int(w * .03), fill=hc if hc != (0, 0, 0) else (25, 20, 20))
+    if 'thinstache' in X:
+        d.rounded_rectangle([cx - w * .1, top + hh * .63, cx + w * .1, top + hh * .66], int(w * .01), fill=(30, 25, 22))
+    if 'glasses' in X:
         for sx in (-1, 1):
             d.ellipse([cx + sx * w * .2 - w * .17, ey - w * .17, cx + sx * w * .2 + w * .17, ey + w * .17], outline=(20, 20, 20), width=s * 3)
         d.line([cx - w * .03, ey, cx + w * .03, ey], fill=(20, 20, 20), width=s * 3)
-    if who['x'] == 'shades':
+    if 'shades' in X:
         for sx in (-1, 1):
             d.ellipse([cx + sx * w * .2 - w * .18, ey - w * .13, cx + sx * w * .2 + w * .18, ey + w * .13], fill=(8, 8, 10))
+        d.line([cx - w * .05, ey - w * .04, cx + w * .05, ey - w * .04], fill=(8, 8, 10), width=s * 3)
     if grin:
         my = top + hh * .68
         d.chord([cx - w * .26, my - w * .12, cx + w * .26, my + w * .2], 0, 180, fill=(40, 0, 0), outline=(15, 0, 0), width=s * 2)
         d.rectangle([cx - w * .22, my, cx + w * .22, my + w * .045], fill=WHITE)
         for i in range(-3, 4):
             d.line([cx + i * w * .062, my, cx + i * w * .062, my + w * .045], fill=(40, 0, 0), width=s)
-    if who['x'] == 'mole':
+    if 'mole' in X:
         d.ellipse([cx + w * .17, top + hh * .66, cx + w * .21, top + hh * .70], fill=(60, 30, 20))
 
 
@@ -226,6 +270,10 @@ def glitch():
 
 def scene_kit():
     s = 2
+    for k, w in CAST.items():                                                             # every dictator, full body
+        for ev in ('white', 'red'):
+            im = canvas(420, 760); d = ImageDraw.Draw(im, 'RGBA'); bean(d, 210, 90, 240, w, 2, eyes=ev, grin=(ev == 'red'))
+            save(down(im), 'char_%s%s.png' % (k, '' if ev == 'white' else '_red'))
     for nm, who, eyes in (('you', YOU, 'white'), ('soldier', dict(skin=SKIN, hair='cap', hc=(60, 80, 60), suit=(70, 90, 70), x='none'), 'white'),
                           ('dad_ceausescu', CAST['ceausescu'], 'white'), ('dad_kim', CAST['kim'], 'white')):
         im = canvas(420, 760); d = ImageDraw.Draw(im); bean(d, 210, 60, 260, who, 2); save(down(im), 'char_%s.png' % nm)
