@@ -1,0 +1,102 @@
+{
+ "canvas": "1080x1920",
+ "duration_s": 9.0,
+ "fps": 30,
+ "phases": [
+  {
+   "t": [
+    0.0,
+    0.1
+   ],
+   "name": "still",
+   "what": "reel frozen on a readable card (thumbnail frame); title, pointer, pill visible"
+  },
+  {
+   "t": [
+    0.1,
+    3.6
+   ],
+   "name": "spin",
+   "what": "cards slide right->left with motion blur, ease-out: ~10 slots/s at start -> ~3/s at 3.0 s; name plates blur too; pill dot jumps one step per slot passing",
+   "layers": [
+    "bg_stage",
+    "title(y=185)",
+    "booths x3 (+reel_*, plate_*)",
+    "pointer",
+    "pill_N"
+   ]
+  },
+  {
+   "t": [
+    3.6,
+    4.2
+   ],
+   "name": "land",
+   "what": "chosen card stops under pointer with a 2-frame tick; eyes dart left-right; neighbours dim; the wheel is hushed (0.6 s of anticipation)"
+  },
+  {
+   "t": [
+    4.2,
+    4.5
+   ],
+   "name": "lock-on",
+   "what": "title slides out; booth zooms to ~300 %; reticle ring closes on the face; eyes turn red; grin appears; plate grows",
+   "layers": [
+    "reticle",
+    "portrait cross-fade"
+   ]
+  },
+  {
+   "t": [
+    4.5,
+    4.7
+   ],
+   "name": "glitch",
+   "what": "2 frames of RGB split + horizontal red bars + white-hot flash; name text jitters",
+   "layers": [
+    "glitch_00..03",
+    "red_flash"
+   ]
+  },
+  {
+   "t": [
+    4.7,
+    5.0
+   ],
+   "name": "reveal",
+   "what": "full-screen red portrait, name stack lands (KIM white / JONG-UN red), thin ring and spot beams behind"
+  },
+  {
+   "t": [
+    5.0,
+    5.5
+   ],
+   "name": "flag+from",
+   "what": "flag drops/waves at the top, \"FROM <COUNTRY>\" fades in under the name (matches voice: \"<name> from <country>\")"
+  },
+  {
+   "t": [
+    7.0,
+    8.5
+   ],
+   "name": "verdict",
+   "what": "lower-third caption word by word: YOU ARE / ABSOLUTELY"
+  },
+  {
+   "t": [
+    8.5,
+    8.9
+   ],
+   "name": "verdict-punch",
+   "what": "last word in red (COOKED.) with a small glitch flash"
+  },
+  {
+   "t": [
+    8.9,
+    9.2
+   ],
+   "name": "black",
+   "what": "0.3 s hard cut to black, then scene 1 (header + place/time caption)"
+  }
+ ]
+}
