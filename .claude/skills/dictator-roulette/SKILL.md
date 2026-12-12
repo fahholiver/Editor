@@ -1,6 +1,6 @@
 ---
 name: dictator-roulette
-description: Makes a 1.5–2.9 min (90–174 s) vertical "Dictator Roulette" short - a roulette of dictators picks one who "now becomes your father", then the viewer lives under him in 2nd person (real, checked facts, red-keyword captions, counters, hard cuts every ~2.5 s), in our own flat 2D art, with voice, the channel's background music, and optional posting through Buffer. Use when the owner says "dictator roulette", "roleta de ditadores", "faz o próximo ditador", asks for a video about life under a dictator in this style, or wants one posted (e.g. on mandraketoons). Also its remodel "Forbidden Town" ("In this town you can't… because the dictator… runs your life").
+description: Makes a 1.5–2.9 min (90–174 s) vertical "Dictator Roulette" short - a roulette of dictators picks one who "now becomes your father", then the viewer lives under him in 2nd person (real, checked facts, red-keyword captions, counters, hard cuts every ~2.5 s), in our own flat 2D art, with voice, the channel's background music, and optional posting through Buffer. Use when the owner says "dictator roulette", "roleta de ditadores", "faz o próximo ditador", asks for a video about life under a dictator in this style, or wants one posted (e.g. on mandraketoons). Also its remodels "Your New Manager" (dictator as your boss) and "Forbidden Town" ("In this town you can't… because the dictator… runs your life").
 ---
 
 # Dictator Roulette
@@ -100,3 +100,8 @@ Same steps, length, kit, voice, music and body. Only the hook changes: no roulet
 The intro renderer for this hook does not exist yet: build `render_intro_town.py` from `render_intro.py` (street
 background + PROHIBITED stamp on the banned object 0–2.5 s, portrait on a billboard with lock-on/glitch 2.5–5 s,
 full portrait + name + flag 5–8 s, 0.3 s black) the first time it is used.
+
+## Variant: Your New Manager (`daily/formats/dictator_boss.md`)
+Same roulette intro and body; line 1 = "One of these dictators is now your new manager. Let's see who it is.", pill text
+"WHO'S YOUR BOSS?" (edit `pills()` in `build_kit.py` or add a `pill_boss_*` set), every chapter framed as work
+(quota, pay, review, meetings) with real regime facts underneath.
