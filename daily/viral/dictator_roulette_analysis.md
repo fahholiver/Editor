@@ -148,3 +148,7 @@ Transcrição automática: nomes próprios e números devem ser conferidos.
 - Final: ironia de uma linha, sem moral.
 - Roteiro: ano/lugar → "você vive…" → regra absurda → punição → alcance a família → fuga impossível → vítima inesperada (mesmo o poderoso cai) → ironia.
 - Cuidado: fatos devem ser conferidos (números e datas) antes de postar; não copiar texto/arte/personagens do original, só a técnica.
+
+## 7. Nossa versão do hook (decisão do dono, 2026-12-12)
+- Linha 1: "One of these dictators now becomes your father. Let's see who it is."
+- Linha 2: um dos 20 veredictos em `daily/formats/dictator_roulette.md` (rotativo, sem repetir o último usado).
